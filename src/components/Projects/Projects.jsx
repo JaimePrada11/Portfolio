@@ -6,9 +6,9 @@ import Carousel from './Carousel'; // Importa el componente Carousel
 const Projects = () => {
   return (
     <>
-      <h2 id='projects' className="text-4xl md:text-5xl font-bold text-yellow-500 text-center uppercase">
+      <h1 className='text-center'>
         My Projects
-      </h2>
+      </h1>
       <div className="block lg:hidden">
         <Carousel autoSlide={true} autoSlideInterval={5000}>
           {projects.map((project) => (

@@ -132,7 +132,7 @@ const SkillCard = () => {
                 damping: 25, 
               }}
             >
-              <div className="text-yellow-500 text-4xl sm:text-5xl">{skill.icon}</div>
+              <div className="text-black text-4xl sm:text-5xl">{skill.icon}</div>
             </motion.div>
           ))}
       </div>

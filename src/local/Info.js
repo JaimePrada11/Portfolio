@@ -1,9 +1,11 @@
-import { SiHtml5, SiCss3, SiJavascript, SiMysql, SiTailwindcss, SiPython } from "react-icons/si";
+import { SiHtml5, SiCss3, SiJavascript, SiMysql, SiTailwindcss,SiReact, SiPython, SiSpring } from "react-icons/si";
 import { IoLogoGithub } from "react-icons/io";
 import { FaLinkedin, FaJava } from "react-icons/fa";
-import CampusParking from "../../src/assets/CampusParking.png";
-import DeliciasFood from "../../src/assets/DeliciasFood.png";
-import StarwarsApi from "../../src/assets/StarwarsApi.png";
+import cabeza from "../../src/assets/cabeza.jpg";
+import torax from "../../src/assets/torax.jpg";
+import gato from "../../src/assets/gato.avif";
+import corazon from "../../src/assets/corazon.jpg";
+
 import database from  "../../src/assets/database.jpg";
 import app from  "../../src/assets/app.jpg";
 import web from  "../../src/assets/web.jpg";
@@ -49,11 +51,11 @@ export const aboutme = [
 ];
 
 export const mission = [
-    "Focused on generating effective solutions and sustainable results in high-impact projects. Through my experience, I have developed skills in logical thinking, attention to detail, and goal orientation, which motivate me to collaborate in teams and lead with a strategic vision. I always strive to innovate and add value to each initiative to drive the development and success of the projects I work on."
+    ""
 ];
 
 export const vission = [
-    "Focused on generating effective solutions and sustainable results in high-impact projects. Through my experience, I have developed skills in logical thinking, attention to detail, and goal orientation, which motivate me to collaborate in teams and lead with a strategic vision. I always strive to innovate and add value to each initiative to drive the development and success of the projects I work on."
+""
 ];
 
 
@@ -93,7 +95,7 @@ export const projects = [
         title: "Campus Parking",
         description: "AI chatbot, personalized recommendations",
         technologies: [SiHtml5, SiCss3, SiJavascript],
-        image: CampusParking ,
+        image: cabeza ,
         github: "https://github.com/JaimePrada11/CampusParking",
     },
     {
@@ -101,7 +103,7 @@ export const projects = [
         title: "Star Wars",
         description: "Advanced AI chatbot, priority support, analytics dashboard",
         technologies: [SiHtml5, SiCss3, SiJavascript],
-        image: StarwarsApi ,
+        image: torax ,
         github: "https://github.com/AlejandroRinconPerez/Proyecto_JavaScript_RinconAlejandroPradaJaime",
     },
     {
@@ -109,7 +111,7 @@ export const projects = [
         title: "Petpulse DB",
         description: "Custom AI chatbot, advanced analytics, dedicated account",
         technologies: [SiMysql],
-        image: mysql ,
+        image: 'https://i.pinimg.com/originals/88/c2/15/88c2156662c450990bea80dadca937e0.gif' ,
         github: "https://github.com/JaimePrada11/PetpulseDB",
     },
     {
@@ -117,7 +119,7 @@ export const projects = [
         title: "educational management",
         description: "Custom AI chatbot, advanced analytics, dedicated account",
         technologies: [SiPython],
-        image: python ,
+        image: corazon ,
         github: "https://github.com/JaimePrada11/GestionSistemaEducativo",
     },
     {
@@ -125,7 +127,7 @@ export const projects = [
         title: "Betting system",
         description: "Custom AI chatbot, advanced analytics, dedicated account",
         technologies: [SiMysql, FaJava],
-        image: DeliciasFood ,
+        image: torax ,
         github: "https://github.com/JaimePrada11/BurrosU2",
     },
     {
@@ -133,8 +135,24 @@ export const projects = [
         title: "Veterinary system",
         description: "Custom AI chatbot, advanced analytics, dedicated account",
         technologies: [SiMysql, FaJava],
-        image: DeliciasFood ,
+        image: 'https://i.pinimg.com/736x/e5/36/18/e5361853df43df6829257942a7c8584a.jpg' ,
         github: "https://github.com/JaimePrada11/PetPulse",
+    },
+    {
+        id: 7,
+        title: "WETRAVEL",
+        description: "Custom AI chatbot, advanced analytics, dedicated account",
+        technologies: [SiMysql, SiSpring, SiReact],
+        image: torax ,
+        github: "https://github.com/JaimePrada11/WeTravel",
+    },
+    {
+        id: 8,
+        title: "Farmacy",
+        description: "Custom AI chatbot, advanced analytics, dedicated account",
+        technologies: [SiMysql, FaJava],
+        image: torax ,
+        github: "https://github.com/JaimePrada11/Drogueria",
     },
 ];
 

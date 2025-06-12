@@ -1,48 +1,32 @@
 import React from "react";
 import { FaPlay } from "react-icons/fa";
 
-
 const ProjectCard = ({ number, name, image, description, technologies, github }) => {
   return (
-    <div
-      className="relative w-80 h mx-auto rounded-lg overflow-hidden shadow-lg bg-blue-900 bg-opacity-50 text-white"
-      style={{ minWidth: "320px" }}
-    >
-      <div className="absolute top-4 left-4">
-        <h3 className="text-xl font-bold">{number < 10 ? `0${number}` : number}</h3>
-      </div>
-
-      <div className="h-40 w-full overflow-hidden">
+    <div className="relative w-80 min-w-[320px] bg-[#ece8e3] rounded-md overflow-hidden shadow-md border border-gray-300">
+      {/* Imagen */}
+      <div className="w-full h-96 overflow-hidden">
         <img
-          className=" object-cover w-full h-full"
           src={image}
           alt={`${name} project`}
+          className="w-full h-full object-contain bg-black"
         />
       </div>
 
-      <div className="p-4 h-[calc(100%-160px)] flex flex-col justify-between">
-        <h2 className="text-2xl font-bold text-center uppercase">{name}</h2>
-
-
-        <div className="mt-4 flex justify-end gap-2">
+      {/* Parte inferior */}
+      <div className="flex justify-between items-end px-4 pt-4 pb-6 relative">
+        {/* Tecnologías */}
+        <div className="flex gap-2">
           {technologies.map((TechIcon, index) => (
-            <div
-              key={index}
-              className="text-yellow-500 rounded-full p-2"
-            >
-              <TechIcon className="h-7 w-7" />
-            </div>
+            <TechIcon key={index} className="h-6 w-6 text-black" />
           ))}
         </div>
-      </div>
 
-      <div className="absolute bottom-5 left-4">
-        <button
-          onClick={() => window.open(github, "_blank")}
-          className="bg-white text-red-600 rounded-full p-4 shadow-md hover:scale-105 transform transition-all"
-        >
-          <FaPlay className="w-5 h-5"/>
-        </button>
+        <div className="bg-black text-white font-mono text-sm tracking-widest px-4 py-1">
+          {name}
+        </div>
+
+        
       </div>
     </div>
   );

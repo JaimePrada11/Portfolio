@@ -15,7 +15,7 @@ const ServiceCard = ({ title, description, image, icon: Icon }) => {
         }`}
       >
         <Icon className="text-red-500 w-16 h-16 mb-12 transition-transform duration-300" />
-        <h2 className="text-white text-xl font-semibold uppercase">
+        <h2 className="text-white text-center text-xl font-semibold uppercase">
           {title}
         </h2>
       </div>
@@ -30,7 +30,7 @@ const ServiceCard = ({ title, description, image, icon: Icon }) => {
           alt={title}
           className="w-32 h-32 object-cover rounded-full mb-4 shadow-lg transform transition-transform duration-300"
         />
-        <h2 className="text-lg font-semibold uppercase tracking-wider mb-2">
+        <h2 className="text-lg text-center font-semibold uppercase tracking-wider mb-2">
           {title}
         </h2>
         <p className="text-sm">{description}</p>

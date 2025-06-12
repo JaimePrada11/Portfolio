@@ -1,3 +1,19 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@theme {
+  --color-principal : #EBE8DE;
+}
+
+body{
+  background-color: var(--color-principal);
+}
+
+@layer base {
+  h1 {
+    @apply text-white bg-black uppercase p-4  mb-4 text-5xl font-extrabold tracking-tight leading-none inline-block ;
+  }
+
+  p {
+    @apply text-white text-sm mb-4;
+  }
+}

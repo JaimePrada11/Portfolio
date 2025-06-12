@@ -1,5 +1,5 @@
 import React from 'react';
-import ServiceCard from './ServiceCard'; // Asegúrate de ajustar la ruta del archivo
+import ServiceCard from './ServiceCard'; 
 import { services } from '../../local/Info'; 
 
 const Services = () => {
