@@ -1,51 +1,46 @@
 import React from 'react';
-import me from '../../assets/me.jpg';
-import bg from '../../assets/bg.avif';
-import { aboutme, socials } from '../../local/Info';
+import { aboutme } from '../../local/Info';
 
 const AboutMe = () => {
   return (
-    <div
-      className="min-h-screen flex flex-col lg:flex-row items-center justify-center text-white px-6 py-16"
-      style={{
-        backgroundImage: `url(${bg})`,
-        backgroundSize: 'cover',
-      }}
-    >
-      <div className="w-full lg:w-2/5 flex justify-center lg:justify-end px-4 mb-12 lg:mb-0">
-        <div className="relative w-[300px] h-[400px] overflow-hidden shadow-2xl">
-          <img
-            src={me}
-            alt="Profile"
-            className="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-700 ease-in-out"
-          />
-        </div>
+    <section className="min-h-screen bg-black text-white px-6 py-16 flex flex-col lg:flex-row items-start justify-center gap-8 relative">
+
+      {/* Contenedor visual izquierdo */}
+      <div className="w-full lg:w-1/2 relative min-h-[500px] flex items-start justify-center">
+
+        {/* Imagen principal: cabeza en espiral */}
+        <img
+          src='https://i.pinimg.com/736x/72/1b/08/721b0818a7810fee9c3762453234d888.jpg'
+          alt="Profile Spiral"
+          className="w-[400px] z-10"
+        />
+
+        {/* Imagen azul: abajo izquierda */}
+        <img
+          src='https://i.pinimg.com/736x/54/20/f7/5420f7f07f63d6dbd7c1e44d576942fa.jpg'
+          alt="Grid Lights"
+          className="absolute left-[70%] top-[80%] w-[120px] md:w-[200px] z-20"
+        />
+
+        {/* Imagen polilla: abajo derecha */}
+        <img
+          src='https://i.pinimg.com/736x/c5/76/02/c57602073830db77632eb977a3e7b951.jpg'
+          alt="Moth"
+          className="absolute right-[-100%] bottom-[-10%] w-[220px] md:w-[400px] z-0"
+        />
       </div>
 
-      <div className="w-full lg:w-3/5 lg:pl-12 max-w-2xl text-center lg:text-left">
-        <h1 className="text-white bg-black uppercase inline-block px-4 py-2 mb-6 text-2xl lg:text-3xl font-semibold tracking-widest shadow-md">
-          About Me
-        </h1>
-
-        <p className="text-white text-base sm:text-lg lg:text-xl leading-relaxed mb-10">
+      {/* Texto lado derecho */}
+      <div className="w-full lg:w-1/2 text-left max-w-xl pt-2 lg:pt-8">
+        <h2 className="text-2xl md:text-3xl font-semibold mb-4">
+          <span className="bg-white text-black px-3 py-1 inline-block">ABOUT ME</span>
+        </h2>
+        <p className="text-base md:text-lg leading-relaxed">
           {aboutme}
         </p>
-
-        <div className="flex justify-center lg:justify-end space-x-6">
-          {socials.map((social) => (
-            <a
-              key={social.id}
-              href={social.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:scale-110 transition-transform duration-300"
-            >
-              <social.iconUrl className="w-10 h-10 text-white" />
-            </a>
-          ))}
-        </div>
       </div>
-    </div>
+
+    </section>
   );
 };
 

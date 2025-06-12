@@ -5,7 +5,7 @@
 }
 
 body{
-  background-color: var(--color-principal);
+  background-color: black;
 }
 
 @layer base {
