@@ -1,6 +1,6 @@
 import React from 'react';
-import human1 from '../../assets/Human1.jpg';
-import human2 from '../../assets/Human2.jpg';
+import human1 from '../../assets/Humanp1.jpg';
+import human2 from '../../assets/Humanp2.jpg';
 
 const Hero = () => {
   return (
