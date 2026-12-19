@@ -1,18 +1,25 @@
 # Jaime Prada · Portafolio
 
-Sitio bilingüe en React y Vite. El idioma inicial es español y la selección se conserva en el navegador.
+Portafolio bilingüe desarrollado con React y Vite. La selección de idioma se conserva en el navegador.
 
-## Desarrollo local
+## Desarrollo
 
-Con Node.js 22 o 24, ejecuta `npm ci` y luego `npm run dev`.
+Con Node.js 22 o 24, ejecuta `npm ci` y `npm run dev`. Para probar la versión de producción, ejecuta `npm run build` y después `npm run preview`.
 
-## Contenido
+## Estructura
 
-- `src/local/Info.js` contiene proyectos, certificados y datos de contacto. Cada ficha usa los campos bilingües `description`, `workflow` e `implementation`.
-- `src/App.jsx` contiene las secciones, textos y tecnologías.
-- `src/components/Archive.jsx` controla el archivo y las fichas en `proyectos.html?proyecto=PetPulse`. El mapa `artwork` selecciona los destacados de portada.
-- `src/index.css` y `src/App.css` definen el tema y los estilos adaptables.
+- `src/App.jsx` gestiona la navegación entre páginas y el idioma.
+- `src/pages/` contiene la portada, el archivo y la ficha de proyecto.
+- `src/components/` reúne las secciones de la portada, la navegación y las ilustraciones compartidas.
+- `src/local/` contiene los datos y las funciones para generar enlaces a los proyectos.
+- `src/index.css` define la tipografía y los colores. `src/App.css` importa las hojas de estilo de cada sección desde `src/styles/`.
 
-## Producción
+## Cambios de contenido
 
-Ejecuta `npm run build` y publica el contenido de `dist/` en un alojamiento estático.
+Añade proyectos en `src/local/Info.js`. Escribe los textos de cada campo en español e inglés, en ese orden. El nombre del repositorio identifica la ficha, por ejemplo `proyectos.html?proyecto=PetPulse`. Usa ese nombre como clave en `covers` dentro de `src/components/Poster.jsx` para asignar una ilustración personalizada.
+
+Los servicios se editan en `src/local/services.js`. Las ilustraciones se dibujan en `src/components/Diagram.jsx`.
+
+## Publicación
+
+Publica el contenido generado en `dist/`. Mantén las dos entradas, `index.html` y `proyectos.html`, para que funcionen los enlaces directos.

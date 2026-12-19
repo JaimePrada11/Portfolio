@@ -1,0 +1,151 @@
+body:after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: url(../assets/bg.avif) repeat;
+  opacity: 0.2;
+  mix-blend-mode: screen;
+  z-index: 5;
+}
+.wrap {
+  width: min(90%, 1480px);
+  margin: auto;
+}
+header,
+nav,
+.social {
+  display: flex;
+  align-items: center;
+}
+header {
+  height: 84px;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  z-index: 4;
+}
+.mark {
+  font: 400 40px/1 var(--display);
+  letter-spacing: -0.055em;
+  gap: 2px;
+}
+.mark span,
+.selected {
+  color: var(--red);
+}
+nav {
+  gap: 4vw;
+}
+nav a[aria-current]:before {
+  content: '';
+  background: var(--red);
+  width: 7px;
+  height: 7px;
+  display: inline-block;
+}
+.language {
+  color: #aaa79f;
+}
+.language b {
+  font-weight: 500;
+}
+.menu {
+  display: none;
+}
+.eyebrow {
+  margin-bottom: 42px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.eyebrow:before {
+  content: '';
+  width: 11px;
+  height: 11px;
+  background: var(--red);
+}
+
+.social a:last-child {
+  margin-left: auto;
+}
+
+footer {
+  padding: 5vw 0 40px;
+  background: var(--red);
+  color: var(--black);
+}
+footer a:hover {
+  color: white;
+}
+footer .eyebrow:before {
+  background: currentColor;
+}
+.mail {
+  display: flex;
+  justify-content: space-between;
+  font: 400 min(16vw, 265px)/1 var(--display);
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+.social {
+  margin-top: 4vw;
+  padding-top: 24px;
+  border-top: 1px solid;
+  gap: 4vw;
+  flex-wrap: wrap;
+}
+.social svg {
+  font-size: 24px;
+}
+@media (max-width: 900px) {
+  nav {
+    gap: 25px;
+  }
+}
+@media (max-width: 700px) {
+  header {
+    height: 64px;
+  }
+  .mark {
+    font-size: 32px;
+  }
+  .menu {
+    display: flex;
+    font-size: 24px;
+  }
+  .language {
+    margin-left: auto;
+    margin-right: 24px;
+  }
+  nav {
+    display: none;
+  }
+  nav.open {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    top: 100%;
+    left: -5.55%;
+    right: -5.55%;
+    background: var(--black);
+    padding: 30px 6%;
+    border-bottom: 1px solid var(--line);
+    font-size: 16px;
+  }
+  footer {
+    padding-block: 44px;
+  }
+  .eyebrow {
+    margin-bottom: 26px;
+  }
+
+  .social {
+    font-size: 11px;
+    gap: 20px;
+  }
+  .social a:first-child {
+    width: 100%;
+  }
+}
