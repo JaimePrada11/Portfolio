@@ -13,6 +13,24 @@ export const projects = [
     ],
   },
   {
+    title: 'Caribe Jazz Kids',
+    repo: 'erp-cjk-backend',
+    stack: ['Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy'],
+    description: [
+      'API de gestión académica, administrativa y financiera para una escuela de música.',
+      'An API for a music school’s academic, administrative and financial operations.',
+    ],
+  },
+  {
+    title: 'Payment Links',
+    repo: 'payment-links',
+    stack: ['Java', 'Spring Boot', 'PostgreSQL'],
+    description: [
+      'API para crear enlaces de pago, gestionar comercios y controlar el vencimiento de los enlaces.',
+      'An API for creating payment links, managing merchants and tracking expiration dates.',
+    ],
+  },
+  {
     title: 'Campus Parking',
     repo: 'CampusParking',
     stack: ['JavaScript', 'HTML', 'CSS'],
@@ -25,7 +43,8 @@ export const projects = [
   {
     title: 'Entry System',
     repo: 'AccessSystem',
-    stack: ['JavaScript', 'HTML', 'CSS'],
+    backend: 'AcessSystemBackend',
+    stack: ['JavaScript', 'Java', 'Spring Boot', 'MySQL'],
     demo: 'https://entrysystem.netlify.app/',
     description: [
       'Control de entradas y salidas de personas, equipos y vehículos en edificios corporativos.',
@@ -35,10 +54,11 @@ export const projects = [
   {
     title: 'WeTravel',
     repo: 'WeTravelFrontend',
-    stack: ['JavaScript', 'HTML', 'CSS'],
+    backend: 'WeTravelBackend',
+    stack: ['JavaScript', 'Java', 'Spring Boot', 'MySQL'],
     description: [
-      'Interfaz de una plataforma de viajes con registro de usuarios.',
-      'Travel platform interface with user registration.',
+      'Red social para compartir experiencias de viaje, comentar publicaciones y seguir a otros viajeros.',
+      'A network for sharing travel stories, commenting on posts and following other travelers.',
     ],
   },
   {
@@ -85,6 +105,60 @@ export const projects = [
     description: [
       'Sitio adaptable para consultar la oferta de un restaurante desde cualquier dispositivo.',
       'A responsive website to browse a restaurant menu from any device.',
+    ],
+  },
+  {
+    title: 'MicroPOS',
+    repo: 'MicroPos',
+    stack: ['Java', 'Spring Boot', 'H2'],
+    description: [
+      'Servicio para administrar el catálogo de productos de un punto de venta.',
+      'Product catalog service for a point-of-sale system.',
+    ],
+  },
+  {
+    title: 'SIGTR',
+    repo: 'sigtr-backend',
+    stack: ['Java', 'Spring Boot', 'PostgreSQL'],
+    description: [
+      'Backend para registrar ventas, clientes y movimientos de caja.',
+      'Backend for recording sales, customer information and cash transactions.',
+    ],
+  },
+  {
+    title: 'Tienda Enigma',
+    repo: 'SCRUM',
+    stack: ['Python', 'JSON'],
+    description: [
+      'Control de inventario, facturación y reportes de ganancias por vendedor.',
+      'Stock control, invoicing and sales reports for a store.',
+    ],
+  },
+  {
+    title: 'User Management',
+    repo: 'user-management',
+    stack: ['Java', 'Maven'],
+    description: [
+      'Aplicación de registro, inicio de sesión y administración de usuarios.',
+      'Web application for registration, sign-in and user management.',
+    ],
+  },
+  {
+    title: 'Análisis de datos',
+    repo: 'PruebaAnalistaJr',
+    stack: ['Python'],
+    description: [
+      'Proceso de extracción, limpieza y visualización de datos para elaborar reportes.',
+      'Data extraction, cleaning and visualization for reporting.',
+    ],
+  },
+  {
+    title: 'Portfolio',
+    repo: 'Portfolio',
+    stack: ['React', 'JavaScript', 'CSS', 'Vite'],
+    description: [
+      'Este archivo bilingüe de proyectos combina tipografía, radiografías y desarrollo web.',
+      'This bilingual project archive brings together typography, X-rays and web development.',
     ],
   },
 ]

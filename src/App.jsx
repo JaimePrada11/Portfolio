@@ -1,235 +1,224 @@
 import { useEffect, useState } from 'react'
 import {
   FiArrowDown,
+  FiArrowRight,
+  FiArrowLeft,
   FiArrowUpRight,
   FiArrowUp,
-  FiMail,
   FiMenu,
   FiX,
-  FiChevronDown,
-  FiGlobe,
-  FiLayers,
-  FiDatabase,
-  FiCode,
-  FiTruck,
-  FiCalendar,
-  FiKey,
-  FiMap,
-  FiBook,
-  FiFlag,
-  FiStar,
-  FiCoffee,
 } from 'react-icons/fi'
-import { FaGithub, FaLinkedin, FaJava } from 'react-icons/fa'
-import {
-  SiReact,
-  SiSpringboot,
-  SiPython,
-  SiMysql,
-  SiJavascript,
-  SiNodedotjs,
-  SiGit,
-} from 'react-icons/si'
-import { projects, certificates, github, linkedin, email } from './local/Info'
-import Knot from './components/Knot'
+import { projects, certificates, email, linkedin, github } from './local/Info'
+import skull from './assets/cabeza.jpg'
+import heart from './assets/corazon.jpg'
+import flower from './assets/flor.jpg'
+import cat from './assets/gato2.jpg'
+import chest from './assets/torax.jpg'
+import portrait from './assets/me.jpg'
+import Archive from './components/Archive'
 import './App.css'
 
-const sections = ['inicio', 'projects', 'Aboutme', 'services', 'contact']
-const technologies = [
-  [SiReact, 'React'],
-  [SiJavascript, 'JavaScript'],
-  [FaJava, 'Java'],
-  [SiSpringboot, 'Spring Boot'],
-  [SiPython, 'Python'],
-  [SiNodedotjs, 'Node.js'],
-  [SiMysql, 'MySQL'],
-  [SiGit, 'Git'],
+const archive = location.pathname.endsWith('/proyectos.html')
+const plates = [
+  [skull, 'Memoria', 'Memory'],
+  [heart, 'Pulso', 'Pulse'],
+  [flower, 'Origen', 'Origin'],
 ]
-const socials = [
-  [FaGithub, 'GitHub', github],
-  [FaLinkedin, 'LinkedIn', linkedin],
-  [FiMail, 'Email', 'mailto:' + email],
-]
-const icons = [
-  FiCalendar,
-  FiTruck,
-  FiKey,
-  FiMap,
-  FiDatabase,
-  FiBook,
-  FiFlag,
-  FiStar,
-  FiCoffee,
-]
-const services = [
-  [
-    FiLayers,
-    'Interfaces web',
-    'Web interfaces',
-    'Desarrollo interfaces con React que se adaptan a móviles y escritorio.',
-    'I build responsive React interfaces for mobile and desktop.',
-  ],
-  [
-    FiCode,
-    'Backend y APIs',
-    'Backend & APIs',
-    'Desarrollo aplicaciones Java y APIs REST con Spring Boot, FastAPI y Node.js.',
-    'I build Java applications and REST APIs using Spring Boot, FastAPI and Node.js.',
-  ],
-  [
-    FiDatabase,
-    'Bases de datos',
-    'Databases',
-    'Diseño modelos relacionales y consultas con MySQL y PostgreSQL.',
-    'I design relational models and queries using MySQL and PostgreSQL.',
-  ],
-]
+const featured = [cat, flower, chest]
+const number = (n) => String(n).padStart(2, '0')
+const projectUrl = (project) =>
+  './proyectos.html#' + project.repo.split('/').at(-1)
 
 function Header({ en, toggle }) {
   const [open, setOpen] = useState(false)
-  const [active, setActive] = useState('inicio')
-  const labels = en
-    ? ['Home', 'Projects', 'About me', 'Services', 'Let’s talk']
-    : ['Inicio', 'Proyectos', 'Sobre mí', 'Servicios', 'Hablemos']
-  useEffect(() => {
-    function track() {
-      const current = sections.filter(
-        (id) => document.getElementById(id).getBoundingClientRect().top <= 130,
-      )
-      const atEnd =
-        window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 2
-      setActive(atEnd ? 'services' : current.at(-1) || 'inicio')
-    }
-    track()
-    window.addEventListener('scroll', track)
-    return () => window.removeEventListener('scroll', track)
-  }, [])
   return (
     <header
+      className="wrap"
       onKeyDown={(e) => {
         if (e.key === 'Escape') setOpen(false)
       }}
     >
-      <div className="wrap top">
-        <a
-          href="#inicio"
-          className="logo"
-          aria-label="Jaime Prada"
-          onClick={() => setOpen(false)}
-        >
-          <span>&lt;</span>JP<span>/&gt;</span>
+      <a className="mark" href="./" aria-label="Jaime Prada">
+        JP<span>.</span>
+      </a>
+      <nav
+        className={open ? 'open' : ''}
+        id="navigation"
+        onClick={() => setOpen(false)}
+      >
+        <a href="./" aria-current={!archive ? 'page' : undefined}>
+          {en ? 'Home' : 'Inicio'}
         </a>
-        <nav id="nav" className={open ? 'open' : ''}>
-          {sections.slice(0, 4).map((id, i) => (
-            <a
-              key={id}
-              href={'#' + id}
-              aria-current={active === id ? 'location' : undefined}
-              onClick={() => setOpen(false)}
-            >
-              {labels[i]}
-            </a>
-          ))}
-        </nav>
-        <button
-          className="language"
-          onClick={toggle}
-          aria-label={en ? 'Cambiar a español' : 'Switch to English'}
-        >
-          <FiGlobe />
-          {en ? 'ES' : 'EN'}
-        </button>
-        <a className="talk" href="#contact" onClick={() => setOpen(false)}>
-          {labels[4]} <FiArrowUpRight />
+        <a href="./proyectos.html" aria-current={archive ? 'page' : undefined}>
+          {en ? 'Projects' : 'Proyectos'}
         </a>
-        <button
-          className="menu"
-          aria-label={en ? 'Menu' : 'Menú'}
-          aria-expanded={open}
-          aria-controls="nav"
-          onClick={() => setOpen(!open)}
-        >
-          {open ? <FiX /> : <FiMenu />}
-        </button>
-      </div>
+        <a href="./#bio">{en ? 'About' : 'Sobre mí'}</a>
+        <a href="#contact">
+          {en ? 'Contact' : 'Contacto'} <FiArrowUpRight />
+        </a>
+      </nav>
+      <button
+        className="language"
+        onClick={toggle}
+        aria-label={en ? 'Cambiar a español' : 'Switch to English'}
+      >
+        <b className={!en ? 'selected' : ''}>ES</b> /{' '}
+        <b className={en ? 'selected' : ''}>EN</b>
+      </button>
+      <button
+        className="menu"
+        aria-expanded={open}
+        aria-controls="navigation"
+        aria-label="Menu"
+        onClick={() => setOpen(!open)}
+      >
+        {open ? <FiX /> : <FiMenu />}
+      </button>
     </header>
   )
 }
 
-function Socials() {
+function Plate({ en }) {
+  const [index, setIndex] = useState(0)
+  const [src, esLabel, enLabel] = plates[index]
   return (
-    <div className="socials">
-      {socials.map(([Icon, label, url]) => (
-        <a
-          key={label}
-          href={url}
-          aria-label={label}
-          title={label}
-          target="_blank"
-          rel="noreferrer"
+    <figure>
+      <div className={'plate plate-' + index}>
+        <div className="sun" />
+        <img key={src} src={src} alt={en ? enLabel : esLabel} />
+        <i>+</i>
+        <i>+</i>
+        <i>+</i>
+        <i>+</i>
+        <div className="scale" />
+        <div className="serial">JP — RX / {number(index + 1)}</div>
+      </div>
+      <figcaption>
+        <span aria-live="polite">
+          Fig. {number(index + 1)} &nbsp; — &nbsp; {en ? enLabel : esLabel}
+        </span>
+        <button
+          aria-label={en ? 'Previous image' : 'Imagen anterior'}
+          onClick={() => setIndex((index + plates.length - 1) % plates.length)}
         >
-          <Icon />
-        </a>
-      ))}
-    </div>
+          <FiArrowLeft />
+        </button>
+        <button
+          aria-label={en ? 'Next image' : 'Siguiente imagen'}
+          onClick={() => setIndex((index + 1) % plates.length)}
+        >
+          <FiArrowRight />
+        </button>
+      </figcaption>
+    </figure>
   )
 }
 
-function Projects({ en }) {
-  const [expanded, setExpanded] = useState(false)
+function Home({ en }) {
   return (
-    <section id="projects" className="block">
-      <div className="heading">
-        <h2>
-          {en ? 'Selected projects' : 'Proyectos destacados'}
-          <span>.</span>
-        </h2>
-        <button aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
-          {expanded
-            ? en
-              ? 'Show less'
-              : 'Ver menos'
-            : en
-              ? 'All projects'
-              : 'Ver todos'}{' '}
-          <FiChevronDown />
-        </button>
-      </div>
-      <div className="cards">
-        {projects
-          .slice(0, expanded ? projects.length : 3)
-          .map(({ title, repo, stack, description, demo }, i) => {
-            const Icon = icons[i]
-            return (
-              <article key={repo}>
-                <Icon className="symbol" />
-                <h3>{title}</h3>
-                <p>{description[Number(en)]}</p>
-                <div className="tags">
-                  {stack.map((t) => (
-                    <small key={t}>{t}</small>
-                  ))}
-                </div>
-                <div className="links">
-                  <a
-                    href={repo.startsWith('https') ? repo : github + '/' + repo}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <FaGithub /> {en ? 'Code' : 'Código'}
-                  </a>
-                  {demo && (
-                    <a href={demo} target="_blank" rel="noreferrer">
-                      Demo <FiArrowUpRight />
-                    </a>
-                  )}
-                </div>
-              </article>
-            )
-          })}
-      </div>
-    </section>
+    <>
+      <section className="cover wrap">
+        <div className="title">
+          <div className="edition">
+            {en ? 'Portfolio' : 'Portafolio'} <em /> {new Date().getFullYear()}
+          </div>
+          <h1>
+            Jaime
+            <span className="asterisk" aria-hidden="true" /> <br />
+            Prada
+          </h1>
+          <p>{en ? 'Full Stack Developer' : 'Desarrollador Full Stack'}</p>
+        </div>
+        <Plate en={en} />
+        <a className="down" href="#work">
+          <FiArrowDown />
+          {en ? 'Selected work' : 'Ver proyectos'}
+        </a>
+      </section>
+      <section id="work" className="paper">
+        <div className="wrap">
+          <div className="eyebrow">
+            01 / {en ? 'Selected work' : 'Selección de proyectos'}
+          </div>
+          <div className="works">
+            {featured.map((img, i) => {
+              const project = projects[i]
+              return (
+                <a href={projectUrl(project)} key={project.repo}>
+                  <div className="print">
+                    <img loading="lazy" src={img} alt="" />
+                  </div>
+                  <h3>
+                    {project.title}
+                    <FiArrowUpRight />
+                  </h3>
+                  <p>{project.description[+en]}</p>
+                  <small>{project.stack.join(' / ')}</small>
+                </a>
+              )
+            })}
+          </div>
+          <a className="all" href="./proyectos.html">
+            {en ? 'All projects' : 'Todos los proyectos'}{' '}
+            <sup>({projects.length})</sup> <FiArrowRight />
+          </a>
+        </div>
+      </section>
+      <section className="wrap bio" id="bio">
+        <div className="eyebrow">02 / {en ? 'About me' : 'Sobre mí'}</div>
+        <div className="story">
+          <img loading="lazy" alt="Jaime Prada" src={portrait} />
+          <div>
+            <h2>
+              {en
+                ? 'From biomedical equipment to software.'
+                : 'De la biomedicina al software.'}
+            </h2>
+            <p>
+              {en
+                ? 'I trained in biomedical equipment maintenance. Now I build applications that connect people with the information they need, from a pet’s medical history to a music school’s finances.'
+                : 'Me formé en mantenimiento de equipos biomédicos. Hoy desarrollo aplicaciones para que las personas puedan consultar y gestionar información tan distinta como la historia clínica de una mascota o las finanzas de una escuela de música.'}
+            </p>
+            <div className="certs">
+              {certificates.map(([company, title, year, id]) => (
+                <a
+                  key={id}
+                  href={'https://drive.google.com/file/d/' + id + '/view'}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <small>
+                    {company} / {year}
+                  </small>
+                  {title}
+                  <FiArrowUpRight />
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+        <div className="eyebrow">
+          03 / {en ? 'Services & tools' : 'Servicios y tecnologías'}
+        </div>
+        {[
+          [
+            en ? 'Web interfaces' : 'Interfaces web',
+            'React, JavaScript, HTML, CSS, Tailwind',
+          ],
+          ['Backend & APIs', 'Java, Spring Boot, Python, FastAPI, Node.js'],
+          [
+            en ? 'Data modeling' : 'Modelado de datos',
+            'PostgreSQL, MySQL, SQLAlchemy',
+          ],
+          [en ? 'Automation' : 'Automatización', 'LangGraph, Zoho CRM'],
+        ].map(([title, tools]) => (
+          <div key={title} className="service">
+            <h3>{title}</h3>
+            <p>{tools}</p>
+          </div>
+        ))}
+      </section>
+    </>
   )
 }
 
@@ -238,103 +227,31 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = en ? 'en' : 'es'
     localStorage.setItem('lang', document.documentElement.lang)
+    document.title = archive
+      ? (en ? 'Project archive' : 'Archivo de proyectos') + ' — Jaime Prada'
+      : 'Jaime Prada — Full Stack Developer'
   }, [en])
+  useEffect(() => {
+    if (location.hash)
+      document
+        .getElementById(location.hash.slice(1))
+        ?.scrollIntoView({ behavior: 'instant' })
+  }, [])
   return (
     <>
       <Header en={en} toggle={() => setEn(!en)} />
-      <main className="wrap">
-        <section id="inicio" className="hero">
-          <div className="intro">
-            <div className="hello">{en ? 'Hi, I’m' : 'Hola, soy'}</div>
-            <h1>
-              Jaime Prada<span>.</span>
-            </h1>
-            <h2>{en ? 'Full Stack Developer' : 'Desarrollador Full Stack'}</h2>
-            <p>
-              {en
-                ? 'I build web applications from the database to the interface, and automate processes with AI agents.'
-                : 'Creo aplicaciones web desde la base de datos hasta la interfaz y automatizo procesos con agentes de IA.'}
-            </p>
-            <div className="actions">
-              <a className="primary" href="#projects">
-                {en ? 'View projects' : 'Ver proyectos'} <FiArrowDown />
-              </a>
-              <Socials />
-            </div>
-          </div>
-          <Knot />
-        </section>
-        <ul className="tech">
-          {technologies.map(([Icon, name]) => (
-            <li key={name}>
-              <Icon />
-              {name}
-            </li>
-          ))}
-        </ul>
-        <Projects en={en} />
-        <section id="Aboutme" className="block bio">
-          <div>
-            <h2>
-              {en ? 'About me' : 'Sobre mí'}
-              <span>.</span>
-            </h2>
-            <p>
-              {en
-                ? 'My background is in biomedical equipment maintenance. Today I build software to manage everything from veterinary appointments to building access. I also work with LangGraph and Zoho CRM to automate everyday tasks.'
-                : 'Me formé en mantenimiento de equipos biomédicos. Hoy desarrollo software para gestionar desde citas veterinarias hasta el acceso a edificios. También trabajo con LangGraph y Zoho CRM para automatizar tareas cotidianas.'}
-            </p>
-          </div>
-          <div>
-            <h3>{en ? 'Certificates' : 'Certificaciones'}</h3>
-            {certificates.map(([company, title, year, id]) => (
-              <a
-                className="certificate"
-                key={id}
-                href={'https://drive.google.com/file/d/' + id + '/view'}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <div>
-                  <small>
-                    {company} · {year}
-                  </small>
-                  {title}
-                </div>
-                <FiArrowUpRight />
-              </a>
-            ))}
-          </div>
-        </section>
-        <section className="block" id="services">
-          <h2>
-            {en ? 'Services' : 'Servicios'}
-            <span>.</span>
-          </h2>
-          <div className="cards">
-            {services.map(([Icon, esTitle, enTitle, esText, enText]) => (
-              <article key={esTitle}>
-                <Icon className="symbol" />
-                <h3>{en ? enTitle : esTitle}</h3>
-                <p>{en ? enText : esText}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-      </main>
+      <main>{archive ? <Archive en={en} /> : <Home en={en} />}</main>
       <footer id="contact">
-        <div className="wrap block">
-          <h2>
-            {en ? 'Let’s talk' : 'Hablemos'}
-            <span>.</span>
-          </h2>
-          <a className="email" href={'mailto:' + email}>
-            {email} <FiArrowUpRight />
+        <div className="wrap">
+          <div className="eyebrow">{en ? 'Contact' : 'Contacto'}</div>
+          <a href={'mailto:' + email} className="mail">
+            {en ? 'Let’s talk' : 'Hablemos'} <FiArrowUpRight />
           </a>
-          <div className="bottom">
-            <Socials />
-            <small>© {new Date().getFullYear()} Jaime Prada</small>
-            <a href="#inicio" aria-label={en ? 'Back to top' : 'Volver arriba'}>
+          <div className="social">
+            <a href={'mailto:' + email}>{email}</a>
+            <a href={github}>GitHub ↗</a>
+            <a href={linkedin}>LinkedIn ↗</a>
+            <a href="#" aria-label={en ? 'Top' : 'Subir'}>
               <FiArrowUp />
             </a>
           </div>

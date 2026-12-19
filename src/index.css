@@ -1,17 +1,19 @@
 @import '@fontsource-variable/manrope';
-@import '@fontsource-variable/space-grotesk';
+@import '@fontsource/anton/latin-400.css';
+@import '@fontsource/ibm-plex-mono/latin-500.css';
 :root {
-  --mint: #52efd0;
-  --line: #232a31;
-  --text: #aab3c0;
-  --bg: #080c10;
-  color: #f5f7fa;
-  background: var(--bg);
+  --red: #ff442a;
+  --paper: #eeeae0;
+  --black: #10100f;
+  --line: #ffffff44;
+  --mono: 'IBM Plex Mono', monospace;
+  --display: 'Anton', sans-serif;
   font:
     500 16px 'Manrope Variable',
     sans-serif;
+  background: var(--black);
+  color: var(--paper);
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
 }
 * {
   box-sizing: border-box;
@@ -21,21 +23,18 @@ h1,
 h2,
 h3,
 p,
-ul {
+figure {
   margin: 0;
 }
 button,
 a {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 0.5em;
   text-decoration: none;
   color: inherit;
   cursor: pointer;
-  transition:
-    color 0.2s,
-    background 0.2s,
-    border-color 0.2s;
+  transition: color 0.2s;
 }
 button {
   background: none;
@@ -45,38 +44,45 @@ button {
 }
 a:hover,
 button:hover,
-span {
-  color: var(--mint);
+summary:hover {
+  color: var(--red);
 }
 :focus-visible {
-  outline: 2px solid var(--mint);
-  outline-offset: 5px;
+  outline: 2px solid var(--red);
+  outline-offset: 4px;
 }
 svg {
   flex: none;
 }
 h1,
 h2,
-h3,
-.logo {
-  font-family: 'Space Grotesk Variable', sans-serif;
-  line-height: 1.1;
-  letter-spacing: -0.05em;
-}
-h2 {
-  font-size: clamp(32px, 3.6vw, 52px);
+h3 {
+  font: 400 1em/1 var(--display);
+  text-transform: uppercase;
 }
 h3 {
-  font-size: 25px;
-  letter-spacing: -0.035em;
+  font-size: clamp(25px, 3vw, 52px);
 }
 p {
-  line-height: 1.75;
-  color: var(--text);
+  line-height: 1.65;
 }
 ::selection {
-  color: var(--bg);
-  background: var(--mint);
+  background: var(--red);
+  color: black;
+}
+small,
+header,
+.edition,
+figcaption,
+.down,
+.eyebrow,
+.social,
+.serial,
+.entry a,
+sup {
+  font: 500 13px/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.045em;
 }
 @media (prefers-reduced-motion: reduce) {
   :root {
