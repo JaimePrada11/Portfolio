@@ -93,8 +93,11 @@ export default function Diagram({ index }: { index: number }) {
     return () => cancelAnimationFrame(frame)
   }, [index])
   return (
-    <div className="diagram" aria-hidden="true">
-      <svg viewBox="0 0 500 470">
+    <div
+      className="diagram relative [background:radial-gradient(#10100f44_0.7px,transparent_0.9px)_center/15px_15px] max-[701px]:w-[min(68vw,315px)] max-[701px]:mx-auto max-[701px]:mb-7"
+      aria-hidden="true"
+    >
+      <svg className="block w-full" viewBox="0 0 500 470">
         <circle cx="250" cy="235" r="158" fill="var(--red)" />
         <g fontSize="21" fontFamily="monospace" fill="currentColor">
           {[
@@ -109,8 +112,13 @@ export default function Diagram({ index }: { index: number }) {
           ))}
         </g>
       </svg>
-      <canvas ref={canvas} width="1250" height="1175" />
-      <small>
+      <canvas
+        className="absolute inset-0 size-full pointer-events-none"
+        ref={canvas}
+        width="1250"
+        height="1175"
+      />
+      <small className="absolute bottom-[2%] left-1/2 -translate-x-1/2 text-[11px] max-[701px]:text-[9px] max-[701px]:bottom-0">
         FIG. 0{index + 1} / 0{offers.length}
       </small>
     </div>

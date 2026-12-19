@@ -1,4 +1,3 @@
-import './projects.css'
 import { Link, useSearchParams } from 'react-router-dom'
 import { FiArrowUpRight } from 'react-icons/fi'
 import { projects } from '../data/Info'
@@ -38,12 +37,14 @@ export default function Archive({ en }: { en: boolean }) {
       ).includes(normalize(query.trim())),
   )
   return (
-    <section className="archive wrap">
-      <h1>
+    <section className="archive wrap py-[6vw] max-[701px]:py-11">
+      <h1 className="text-[min(14vw,220px)] tracking-[-.03em]">
         {en ? 'Projects' : 'Proyectos'}
-        <sup aria-live="polite">({results.length})</sup>
+        <sup className="text-active align-top text-[3vw]" aria-live="polite">
+          ({results.length})
+        </sup>
       </h1>
-      <div className="filters">
+      <div className="filters flex items-center justify-between gap-[15px] my-[4vw] max-[701px]:flex-col max-[701px]:gap-2 max-[701px]:my-6 [&>*]:min-w-0 [&>*]:bg-transparent [&>*]:border-b [&>*]:text-inherit [&>*]:font-mono [&>*]:text-[14px] [&>*]:py-3.5 [&>*]:px-0 [&>*]:rounded-none max-[701px]:[&>*]:w-full [&_option]:bg-surface">
         <input
           type="search"
           aria-label={en ? 'Search' : 'Buscar'}
@@ -71,7 +72,7 @@ export default function Archive({ en }: { en: boolean }) {
       )}
       {results.map((p) => (
         <Link
-          className="record"
+          className="record group grid grid-cols-[10%_1fr_25%_34px] gap-[2vw] border-t border-line py-8 scroll-mt-7 [&_.poster_small]:hidden max-[901px]:grid-cols-[18%_1fr_30px] max-[901px]:gap-4 max-[901px]:[&_.poster]:row-span-2 max-[701px]:grid-cols-[21%_1fr_20px] max-[701px]:gap-2.5 max-[701px]:items-start max-[701px]:py-[22px]"
           key={projectId(p)}
           id={projectId(p)}
           to={projectUrl(p)}
@@ -79,10 +80,14 @@ export default function Archive({ en }: { en: boolean }) {
           <Poster project={p} number={projectNumber(p)} />
           <div>
             <h3>{projectTitle(p, en)}</h3>
-            <p>{p.description[+en]}</p>
+            <p className="text-muted max-w-[55ch] mt-3 max-[701px]:text-[14px]">
+              {p.description[+en]}
+            </p>
           </div>
-          <small>{p.stack.join(' / ')}</small>
-          <FiArrowUpRight />
+          <small className="max-[901px]:row-start-2 max-[901px]:col-start-2 max-[901px]:text-subtle max-[901px]:text-[11px]">
+            {p.stack.join(' / ')}
+          </small>
+          <FiArrowUpRight className="text-active text-[32px] transition-transform group-hover:translate-x-[3px] group-hover:-translate-y-[3px] max-[901px]:row-start-1 max-[901px]:col-start-3 max-[701px]:text-[24px]" />
         </Link>
       ))}
     </section>

@@ -5,6 +5,12 @@
 @import '@fontsource/anton/latin-400.css';
 @import '@fontsource/ibm-plex-mono/latin-500.css';
 @theme inline {
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-surface: var(--surface);
+  --color-crimson: var(--red-dark);
+  --color-active: var(--accent);
   --color-ink: var(--black);
   --color-accent: var(--red);
   --color-paper: var(--paper);
@@ -43,6 +49,7 @@
     --accent: var(--red-dark);
   }
   * {
+    border: 0 solid;
     box-sizing: border-box;
   }
   body,
@@ -99,11 +106,7 @@
   }
   small,
   header,
-  .edition,
   figcaption,
-  .down,
-  .eyebrow,
-  .serial,
   sup {
     font: 500 13px/1.4 var(--mono);
     text-transform: uppercase;
@@ -113,5 +116,44 @@
     :root {
       scroll-behavior: auto;
     }
+  }
+}
+
+@custom-variant light (&:where([data-theme="light"] *));
+@utility wrap {
+  width: min(90%, 1480px);
+  margin-inline: auto;
+}
+@utility caption {
+  @apply font-mono font-medium text-[13px] leading-[1.4];
+  text-transform: uppercase;
+  letter-spacing: 0.045em;
+}
+@utility eyebrow {
+  @apply caption flex items-center gap-3.5 mb-[42px];
+  @media (width < 901px) {
+    margin-bottom: 26px;
+  }
+  &::before {
+    content: '';
+    @apply size-[11px] bg-accent;
+  }
+}
+@layer base {
+  body::after {
+    content: '';
+    @apply pointer-events-none fixed inset-0 z-5 opacity-20 mix-blend-screen;
+    background: url('./assets/bg.avif');
+  }
+  [data-theme='light'] body::after {
+    @apply mix-blend-multiply opacity-[.035];
+  }
+}
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
   }
 }

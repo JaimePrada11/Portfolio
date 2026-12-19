@@ -1,5 +1,4 @@
 import PaperSection from '../components/PaperSection'
-import './services.css'
 import { useState } from 'react'
 import { FiArrowUpRight, FiPlus, FiMinus } from 'react-icons/fi'
 import { email } from '../data/Info'
@@ -21,7 +20,7 @@ export function Services({ en }: { en: boolean }) {
         <div>
           {offers.map(({ title, text }, i) => (
             <article
-              className="discipline"
+              className="discipline border-t border-ink/55 last:border-b"
               key={title[0]}
               onPointerEnter={(e) => {
                 if (e.pointerType === 'mouse') setPreview(i)
@@ -30,6 +29,7 @@ export function Services({ en }: { en: boolean }) {
             >
               <h3>
                 <button
+                  className="w-full py-[22px] gap-[1.4vw] text-left uppercase text-[clamp(26px,3.15vw,56px)] hover:text-crimson [&_svg]:ml-auto [&_svg]:text-[.8em] aria-expanded:[&_svg]:text-crimson max-[701px]:gap-2.5 max-[701px]:py-5 max-[701px]:text-[clamp(20px,6.1vw,32px)]"
                   aria-expanded={index === i}
                   aria-controls={'offer-' + i}
                   onFocus={(e) => {
@@ -41,14 +41,21 @@ export function Services({ en }: { en: boolean }) {
                     setIndex(index === i ? -1 : i)
                   }}
                 >
-                  <small>0{i + 1}</small>
+                  <small className="max-[701px]:text-[10px]">0{i + 1}</small>
                   {title[+en]}
                   {index === i ? <FiMinus /> : <FiPlus />}
                 </button>
               </h3>
-              <div className="answer" id={'offer-' + i} hidden={index !== i}>
-                <p>{text[+en]}</p>
+              <div
+                className="answer pr-[1vw] pb-[26px] pl-[calc(1.4vw+17px)] max-[701px]:pl-[23px]"
+                id={'offer-' + i}
+                hidden={index !== i}
+              >
+                <p className="max-w-[49ch] text-[clamp(16px,1.3vw,22px)]">
+                  {text[+en]}
+                </p>
                 <a
+                  className="mt-5 font-mono text-[14px] leading-[normal] uppercase border-b pb-[5px] hover:text-crimson [&_svg]:text-xl"
                   href={
                     'mailto:' +
                     email +

@@ -1,4 +1,3 @@
-import './poster.css'
 import type { ProjectData } from '../data/Info'
 import { projectId } from '../data/projects'
 import cat from '../assets/gato2.jpg'
@@ -17,6 +16,13 @@ const covers: Record<string, [string | null, string]> = {
   MicroPos: [casePhoto, 'frame'],
 }
 
+const inkShapes: Record<string, string> = {
+  vinyl: 'inset-y-0 left-0 right-[66%] bg-ink',
+  signal: 'inset-y-[10%] inset-x-[36%] -skew-x-[18deg] bg-accent',
+  lens: 'inset-x-0 top-0 bottom-[45%] bg-accent',
+  frame: 'inset-y-0 inset-x-[34%] -rotate-[35deg] bg-accent',
+  orbit: 'top-[32%] inset-x-[29%] aspect-square rounded-full bg-accent',
+}
 export function Poster({
   project,
   number,
@@ -26,10 +32,27 @@ export function Poster({
 }) {
   const [photo, style] = covers[projectId(project)] || [null, 'frame']
   return (
-    <div className={'poster ' + style} aria-hidden="true">
-      <div className="ink" />
-      {photo && <img loading="lazy" src={photo} alt="" />}
-      <svg viewBox="0 0 360 420" fill="none" stroke="currentColor">
+    <div
+      className={`poster relative isolate aspect-[360/420] overflow-hidden text-paper after:absolute after:inset-0 after:bg-[url(./assets/bg.avif)] after:mix-blend-screen after:opacity-[.44] ${style === 'vinyl' ? 'bg-accent' : 'bg-[#1b1b19]'}`}
+      aria-hidden="true"
+    >
+      <div
+        className={`absolute ${inkShapes[style] ?? 'top-[17%] inset-x-[9%] aspect-square rounded-full bg-accent'}`}
+      />
+      {photo && (
+        <img
+          className={`absolute inset-0 size-full mix-blend-screen motion-safe:transition-[scale] duration-550 motion-safe:group-hover:scale-[1.08] ${style === 'lunar' ? 'object-contain [transform:scale(1.15)]' : 'object-cover'} ${style === 'signal' ? '[filter:grayscale(1)_contrast(1.3)_brightness(.68)]' : '[filter:grayscale(1)_contrast(1.35)_brightness(.88)]'}`}
+          loading="lazy"
+          src={photo}
+          alt=""
+        />
+      )}
+      <svg
+        className="absolute inset-0 size-full"
+        viewBox="0 0 360 420"
+        fill="none"
+        stroke="currentColor"
+      >
         <path d="M14 22h16m-8 -8v16M330 22h16m-8 -8v16M14 398h16m-8 -8v16M330 398h16m-8 -8v16" />
         {style === 'guilloche' && (
           <g transform="translate(180 210) rotate(-18)">
@@ -119,8 +142,10 @@ export function Poster({
             />
           ))}
       </svg>
-      <small>JP — {number}</small>
-      <b />
+      <small className="absolute bottom-[4%] left-[13%] text-[11px] text-white [text-shadow:0_1px_4px_black]">
+        JP — {number}
+      </small>
+      <b className="absolute bottom-[5%] right-[12%] w-[19%] h-[4%] bg-[repeating-linear-gradient(90deg,currentColor_0_1px,transparent_1px_3px,currentColor_3px_6px,transparent_6px_7px)]" />
     </div>
   )
 }

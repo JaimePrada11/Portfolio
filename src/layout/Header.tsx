@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { FiArrowUpRight, FiMenu, FiX, FiSun, FiMoon } from 'react-icons/fi'
 import type { usePreferences } from '../hooks/usePreferences'
-import './layout.css'
 
 export default function Header({
   en,
@@ -30,27 +29,28 @@ export default function Header({
   ]
   return (
     <header
-      className="wrap"
+      className="wrap flex items-center h-[84px] justify-between border-b border-line relative z-4 max-[901px]:h-16"
       onKeyDown={(e) => {
         if (e.key === 'Escape') setOpen(false)
       }}
     >
       <Link
         to="/"
-        className="mark"
+        className="mark font-display font-normal text-[40px] leading-none tracking-[-.055em] gap-0.5 max-[901px]:text-[32px]"
         aria-label="Jaime Prada"
         onClick={() => setOpen(false)}
       >
-        JP<span>.</span>
+        JP<span className="text-active">.</span>
       </Link>
       <nav
-        className={open ? 'open' : ''}
+        className={`items-center gap-[3vw] max-[1061px]:gap-[18px] min-[901px]:flex max-[901px]:absolute max-[901px]:flex-col max-[901px]:items-start max-[901px]:top-full max-[901px]:-inset-x-[5.55%] max-[901px]:bg-surface max-[901px]:py-[30px] max-[901px]:px-[6%] max-[901px]:border-b max-[901px]:border-line max-[901px]:text-[16px] ${open ? 'flex' : 'hidden'}`}
         id="navigation"
         aria-label={en ? 'Main navigation' : 'Navegación principal'}
         onClick={() => setOpen(false)}
       >
         {links.map(([to, label]) => (
           <Link
+            className="aria-[current=location]:before:size-[7px] aria-[current=location]:before:bg-accent"
             key={to}
             to={to}
             aria-current={
@@ -72,15 +72,15 @@ export default function Header({
           {light ? <FiMoon /> : <FiSun />}
         </button>
         <button
-          className="language min-h-10"
+          className="language min-h-10 text-subtle [&_b]:font-medium"
           onClick={toggleLanguage}
           aria-label={en ? 'Cambiar a español' : 'Switch to English'}
         >
-          <b className={!en ? 'selected' : ''}>ES</b> /{' '}
-          <b className={en ? 'selected' : ''}>EN</b>
+          <b className={!en ? 'text-active' : ''}>ES</b> /{' '}
+          <b className={en ? 'text-active' : ''}>EN</b>
         </button>
         <button
-          className="menu"
+          className="menu hidden max-[901px]:flex text-[24px]"
           aria-expanded={open}
           aria-controls="navigation"
           aria-label={en ? 'Menu' : 'Menú'}

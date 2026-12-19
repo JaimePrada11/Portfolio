@@ -40,7 +40,7 @@ El sitio utiliza React, TypeScript, React Router, Tailwind CSS 4 y Vite. La úni
 | `src/data`       | Datos bilingües, enlaces, servicios y tecnologías                      |
 | `src/hooks`      | Preferencias de idioma y tema                                          |
 
-Las clases de Tailwind definen la composición en los archivos TSX. Los estilos específicos, como las máscaras de las radiografías, acompañan a la vista que los usa. La paleta y la tipografía globales están en `src/index.css`.
+Cada componente define sus estilos con clases de Tailwind 4 en `className`. El único archivo CSS es `src/index.css`, que carga Tailwind y las fuentes, configura los temas y define las utilidades compartidas.
 
 ## Publicación
 
