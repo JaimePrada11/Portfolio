@@ -13,8 +13,8 @@ export default function Home({ en }) {
         </div>
       </section>
       <Gallery en={en} />
-      <About en={en} />
       <Technologies en={en} />
+      <About en={en} />
     </>
   )
 }

@@ -24,8 +24,8 @@ export default function Header({ en, toggle, archive }) {
         <a href="./proyectos.html" aria-current={archive ? 'page' : undefined}>
           {en ? 'Projects' : 'Proyectos'}
         </a>
-        <a href="./#bio">{en ? 'About' : 'Sobre mí'}</a>
         <a href="./#tecnologias">{en ? 'Technologies' : 'Tecnologías'}</a>
+        <a href="./#bio">{en ? 'About' : 'Sobre mí'}</a>
         <a href="#contact">
           {en ? 'Contact' : 'Contacto'} <FiArrowUpRight />
         </a>

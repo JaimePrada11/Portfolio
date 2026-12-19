@@ -1,32 +1,32 @@
 .tech-row {
   display: grid;
-  grid-template-columns: 28% 1fr;
+  grid-template-columns: 27% 1fr;
   align-items: center;
   border-top: 1px solid #10100f60;
-  padding-block: clamp(24px, 2.4vw, 40px);
+  padding-block: clamp(20px, 2vw, 34px);
 }
 .tech-row h3 {
-  font-size: clamp(22px, 2.35vw, 40px);
+  font-size: clamp(22px, 2.06vw, 34px);
   letter-spacing: -0.02em;
 }
 .tech-row li {
-  font-size: clamp(14px, 1.28vw, 21px);
+  font-size: clamp(13px, 1.1vw, 18px);
   font-weight: 650;
 }
 .tech-row svg {
-  width: clamp(24px, 2.35vw, 40px);
+  width: clamp(22px, 2vw, 34px);
   height: auto;
   color: var(--red-dark);
 }
-@media (max-width: 1040px) {
+@media (max-width: 1160px) {
   .tech-row {
     grid-template-columns: 1fr;
-    gap: 22px;
+    gap: 20px;
   }
 }
 @media (max-width: 380px) {
   .tech-row li {
-    gap: 7px;
-    font-size: 13px;
+    gap: 6px;
+    font-size: 12px;
   }
 }

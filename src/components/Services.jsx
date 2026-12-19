@@ -17,7 +17,7 @@ export function Services({ en }) {
       <div className="studio grid items-start grid-cols-[40%_54%] gap-[6%] max-[901px]:grid-cols-[36%_60%] max-[901px]:gap-[4%] max-[701px]:block">
         <Diagram index={preview ?? Math.max(0, index)} />
         <div>
-          {offers.map(({ title, text, tools }, i) => (
+          {offers.map(({ title, text }, i) => (
             <article
               className="discipline"
               key={title[0]}
@@ -46,7 +46,6 @@ export function Services({ en }) {
               </h3>
               <div className="answer" id={'offer-' + i} hidden={index !== i}>
                 <p>{text[+en]}</p>
-                <small>{tools}</small>
                 <a
                   href={
                     'mailto:' +
@@ -55,7 +54,7 @@ export function Services({ en }) {
                     encodeURIComponent(title[+en])
                   }
                 >
-                  {en ? 'Let’s talk' : 'Hablemos'} <FiArrowUpRight />
+                  {en ? 'Contact me' : 'Escríbeme'} <FiArrowUpRight />
                 </a>
               </div>
             </article>

@@ -1,4 +1,3 @@
-import ContactWave from './ContactWave'
 import { useState, useEffect } from 'react'
 import { FiArrowUp, FiArrowUpRight, FiCopy, FiCheck } from 'react-icons/fi'
 import { email, github, linkedin } from '../local/Info'
@@ -50,33 +49,32 @@ function CopyEmail({ en }) {
 
 export default function Footer({ en }) {
   return (
-    <footer id="contact">
+    <footer id="contact" aria-label={en ? 'Contact' : 'Contacto'}>
       <div className="wrap">
-        <div className="contact-panel">
-          <ContactWave />
-          <div className="relative">
-            <div className="eyebrow">{en ? 'Contact' : 'Contacto'}</div>
-            <h2>
-              {en ? 'Have a project' : '¿Tienes un proyecto'}
-              <span className="text-accent">?</span>
-            </h2>
-            <div className="contact-email">
-              <CopyEmail en={en} />
-            </div>
+        <div className="credits">
+          <div className="identity">
+            <a href="./" className="signature" aria-label="Jaime Prada">
+              Jaime Prada
+              <span className="asterisk" aria-hidden="true" />
+            </a>
+            <small>
+              {en ? 'Portfolio' : 'Portafolio'} / © {new Date().getFullYear()}
+            </small>
           </div>
-        </div>
-        <div className="contact-base">
-          <a className="mark" href="./" aria-label="Jaime Prada">
-            JP<span>.</span>
-          </a>
-          <small>© {new Date().getFullYear()} Jaime Prada</small>
-          <div className="flex items-center gap-6">
-            <a href={github} target="_blank" rel="noreferrer">
-              GitHub <FiArrowUpRight />
-            </a>
-            <a href={linkedin} target="_blank" rel="noreferrer">
-              LinkedIn <FiArrowUpRight />
-            </a>
+          <div className="email-block">
+            <h2>{en ? 'Email' : 'Correo'}</h2>
+            <CopyEmail en={en} />
+          </div>
+          <div className="profiles">
+            <h2>{en ? 'Profiles' : 'Perfiles'}</h2>
+            <div className="flex gap-5">
+              <a href={github} target="_blank" rel="noreferrer">
+                GitHub <FiArrowUpRight />
+              </a>
+              <a href={linkedin} target="_blank" rel="noreferrer">
+                LinkedIn <FiArrowUpRight />
+              </a>
+            </div>
           </div>
           <a
             href="#"
@@ -85,6 +83,12 @@ export default function Footer({ en }) {
           >
             <FiArrowUp />
           </a>
+        </div>
+        <div className="print-edge" aria-hidden="true">
+          <i>+</i>
+          <span />
+          <b />
+          <i>+</i>
         </div>
       </div>
     </footer>
