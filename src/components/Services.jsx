@@ -6,6 +6,7 @@ import Diagram from './Diagram'
 import { offers } from '../local/services'
 export function Services({ en }) {
   const [index, setIndex] = useState(0)
+  const [preview, setPreview] = useState(null)
   return (
     <>
       <div className="eyebrow">01 / {en ? 'Services' : 'Servicios'}</div>
@@ -14,15 +15,29 @@ export function Services({ en }) {
         <span>?</span>
       </h2>
       <div className="studio">
-        <Diagram index={Math.max(0, index)} />
+        <Diagram index={preview ?? Math.max(0, index)} />
         <div>
           {offers.map(({ title, text, tools }, i) => (
-            <article className="discipline" key={title[0]}>
+            <article
+              className="discipline"
+              key={title[0]}
+              onPointerEnter={(e) => {
+                if (e.pointerType === 'mouse') setPreview(i)
+              }}
+              onPointerLeave={() => setPreview(null)}
+            >
               <h3>
                 <button
                   aria-expanded={index === i}
                   aria-controls={'offer-' + i}
-                  onClick={() => setIndex(index === i ? -1 : i)}
+                  onFocus={(e) => {
+                    if (e.target.matches(':focus-visible')) setPreview(i)
+                  }}
+                  onBlur={() => setPreview(null)}
+                  onClick={() => {
+                    setPreview(null)
+                    setIndex(index === i ? -1 : i)
+                  }}
                 >
                   <small>0{i + 1}</small>
                   {title[+en]}

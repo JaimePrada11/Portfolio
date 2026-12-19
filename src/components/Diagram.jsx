@@ -1,58 +1,99 @@
+import { useEffect, useRef } from 'react'
+import { offers } from '../local/services'
+
+const lines = 76
+const samples = 112
+const tau = 2 * Math.PI
+
+// Sample each contour in the same order so a point always has a destination.
+function contours(index) {
+  const coords = new Float32Array(lines * (samples + 1) * 2)
+  let k = 0
+  for (let i = 0; i < lines; i++) {
+    const t = i / (lines - 1)
+    const angle = ([t * 165, -15, t * 540, t * 180][index] * Math.PI) / 180
+    const cos = Math.cos(angle),
+      sin = Math.sin(angle)
+    for (let j = 0; j <= samples; j++) {
+      const u = j / samples
+      const x = Math.cos(tau * u),
+        y = Math.sin(tau * u)
+      let a, b
+      switch (index) {
+        case 0: {
+          const r = (138 * (0.53 + 0.45 * t)) / (x ** 8 + y ** 8) ** 0.125
+          a = r * x + 47 * Math.sin(tau * t)
+          b = r * y
+          break
+        }
+        case 1:
+          a = 430 * (u - 0.5)
+          b =
+            93 * (t - 0.5) +
+            76 * Math.sin(tau * (1.45 * u - 0.48 * t)) +
+            24 * Math.sin(tau * (3 * u + t))
+          break
+        case 2:
+          a = 150 * x + 64 * Math.cos(t * Math.PI)
+          b = 74 * y - 64 * Math.sin(t * Math.PI)
+          break
+        default:
+          a = 212 * x
+          b = (40 + 38 * Math.sin(t * Math.PI * 5) ** 2) * y
+      }
+      coords[k++] = a * cos - b * sin
+      coords[k++] = a * sin + b * cos
+    }
+  }
+  return coords
+}
+
+function draw(ctx, points) {
+  ctx.clearRect(-250, -235, 500, 470)
+  let k = 0
+  ctx.beginPath()
+  for (let i = 0; i < lines; i++) {
+    ctx.moveTo(points[k++], points[k++])
+    for (let j = 0; j < samples; j++) ctx.lineTo(points[k++], points[k++])
+  }
+  ctx.stroke()
+}
+
 export default function Diagram({ index }) {
+  const canvas = useRef(null)
+  const current = useRef(null)
+  useEffect(() => {
+    const ctx = canvas.current.getContext('2d')
+    ctx.setTransform(2.5, 0, 0, 2.5, 625, 587.5)
+    ctx.strokeStyle = getComputedStyle(canvas.current).color
+    ctx.lineWidth = 1.3
+    const target = contours(index)
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+    if (!current.current || reduced.matches) {
+      current.current = target
+      draw(ctx, target)
+      return
+    }
+    // A new hover can interrupt a transition. Continue from the visible contours.
+    const from = current.current.slice()
+    const started = performance.now()
+    let frame
+    function update(now) {
+      const t = Math.max(0, Math.min(1, (now - started) / 780))
+      const ease = t * t * (3 - 2 * t)
+      const points = current.current
+      for (let i = 0; i < points.length; i++)
+        points[i] = from[i] + (target[i] - from[i]) * ease
+      draw(ctx, points)
+      if (t < 1) frame = requestAnimationFrame(update)
+    }
+    frame = requestAnimationFrame(update)
+    return () => cancelAnimationFrame(frame)
+  }, [index])
   return (
     <div className="diagram" aria-hidden="true">
-      <svg key={index} viewBox="0 0 500 470">
+      <svg viewBox="0 0 500 470">
         <circle cx="250" cy="235" r="158" fill="var(--red)" />
-        <g
-          stroke="currentColor"
-          strokeWidth="1.3"
-          fill="none"
-          transform="translate(250,235)"
-        >
-          {Array.from({ length: 76 }, (_, i) => {
-            const t = i / 75
-            switch (index) {
-              case 0:
-                return (
-                  <rect
-                    key={i}
-                    x="-138"
-                    y="-138"
-                    width="276"
-                    height="276"
-                    rx="33"
-                    transform={`rotate(${t * 165}) translate(${47 * Math.sin(t * 6.28)} 0) scale(${0.53 + 0.45 * t})`}
-                  />
-                )
-              case 1:
-                return (
-                  <path
-                    key={i}
-                    d={`M-220 ${i * 2 - 28} Q-140 ${i - 210} -76 ${i * 2 - 40} T46 ${i * 3 - 120} T214 ${i * 2 - 48}`}
-                    transform="rotate(-15)"
-                  />
-                )
-              case 2:
-                return (
-                  <ellipse
-                    key={i}
-                    rx="150"
-                    ry="74"
-                    transform={`rotate(${t * 360}) translate(64 0) rotate(${t * 180})`}
-                  />
-                )
-              default:
-                return (
-                  <ellipse
-                    key={i}
-                    rx="212"
-                    ry={40 + 38 * Math.sin(t * Math.PI * 5) ** 2}
-                    transform={`rotate(${t * 180})`}
-                  />
-                )
-            }
-          })}
-        </g>
         <g fontSize="21" fontFamily="monospace" fill="currentColor">
           {[
             [8, 24],
@@ -66,7 +107,10 @@ export default function Diagram({ index }) {
           ))}
         </g>
       </svg>
-      <small>FIG. 0{index + 1} / 04</small>
+      <canvas ref={canvas} width="1250" height="1175" />
+      <small>
+        FIG. 0{index + 1} / 0{offers.length}
+      </small>
     </div>
   )
 }

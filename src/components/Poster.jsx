@@ -1,49 +1,25 @@
 import { projectId } from '../local/projects'
 import cat from '../assets/gato2.jpg'
-import petals from '../assets/flor.jpg'
-import heart from '../assets/corazon.jpg'
-import tunnel from '../assets/certificateshover.jpg'
 import eye from '../assets/vision.jpg'
 import flight from '../assets/mision.jpg'
-import spine from '../assets/torax.avif'
-import feline from '../assets/gato.avif'
-import skull from '../assets/cabeza.jpg'
 import casePhoto from '../assets/valores.jpg'
 import servers from '../assets/database.jpg'
-import chest from '../assets/torax.jpg'
-import human from '../assets/Humanp2.jpg'
 
 const covers = {
-  PetPulse: [cat, 'lunar'],
-  'erp-cjk-backend': [petals, 'sound'],
-  'payment-links': [heart, 'pulse'],
-  CampusParking: [tunnel, 'frame'],
+  'erp-cjk-backend': [null, 'vinyl'],
   AccessSystem: [eye, 'lens'],
+  PetPulse: [cat, 'lunar'],
+  PruebaAnalistaJr: [servers, 'signal'],
   WeTravelFrontend: [flight, 'orbit'],
-  PetpulseDB: [feline, 'frame'],
-  GestionSistemaEducativo: [skull, 'sound'],
-  BurrosU2: [spine, 'lens'],
-  Proyecto_JavaScript_RinconAlejandroPradaJaime: [flight, 'lunar'],
-  DeliciasFood: [petals, 'orbit'],
   MicroPos: [casePhoto, 'frame'],
-  'sigtr-backend': [servers, 'lens'],
-  SCRUM: [casePhoto, 'orbit'],
-  'user-management': [human, 'pulse'],
-  PruebaAnalistaJr: [chest, 'sound'],
-  Portfolio: [skull, 'lunar'],
 }
 
 export function Poster({ project, number }) {
-  const [photo, style] = covers[projectId(project)] || [chest, 'lunar']
+  const [photo, style] = covers[projectId(project)] || [null, 'frame']
   return (
     <div className={'poster ' + style} aria-hidden="true">
       <div className="ink" />
-      <img
-        loading="lazy"
-        className={photo === skull || photo === petals ? 'negative' : ''}
-        src={photo}
-        alt=""
-      />
+      {photo && <img loading="lazy" src={photo} alt="" />}
       <svg viewBox="0 0 360 420" fill="none" stroke="currentColor">
         <path d="M14 22h16m-8 -8v16M330 22h16m-8 -8v16M14 398h16m-8 -8v16M330 398h16m-8 -8v16" />
         {style === 'lunar' && (
@@ -60,21 +36,41 @@ export function Poster({ project, number }) {
             ))}
           </g>
         )}
-        {style === 'sound' &&
-          Array.from({ length: 8 }, (_, i) => (
-            <circle
-              key={i}
-              cx="180"
-              cy="210"
-              r={96 + i * 12}
-              strokeWidth=".6"
+        {style === 'vinyl' && (
+          <g transform="translate(185 210) rotate(-25)">
+            <circle r="165" fill="var(--black)" stroke="none" />
+            {Array.from({ length: 43 }, (_, i) => (
+              <circle
+                key={i}
+                r={56 + i * 2.45}
+                opacity={i % 8 === 0 ? 0.85 : 0.35}
+                strokeWidth=".8"
+              />
+            ))}
+            <circle r="49" fill="var(--paper)" />
+            <circle r="8" fill="var(--black)" />
+            <path
+              d="M-150 -40 L-50 -12 L-42 -25 L-122 -102Z M150 40 L50 12 L42 25 L122 102Z"
+              fill="var(--paper)"
+              opacity=".21"
+              stroke="none"
             />
-          ))}
-        {style === 'pulse' && (
-          <path
-            strokeWidth="2"
-            d="M0 213H105L121 194 134 225 155 134 172 277 189 180 204 225 219 211H360"
-          />
+            <path
+              d="M-248 0 H-135 l12 -14 9 27 11 -53 9 76 11 -36 H-54 M54 0 H103 l12 -26 9 50 12 -24 H230"
+              stroke="var(--red)"
+              strokeWidth="3"
+            />
+          </g>
+        )}
+        {style === 'signal' && (
+          <g transform="translate(0 80)">
+            {Array.from({ length: 29 }, (_, i) => (
+              <path
+                key={i}
+                d={`M-5 ${60 + i * 6} Q80 ${-40 + i * 6} 152 ${80 + i * 5} T365 ${12 + i * 4}`}
+              />
+            ))}
+          </g>
         )}
         {style === 'lens' && (
           <path d="M0 210H360M180 0V420M70 210a110 110 0 1 0 220 0a110 110 0 1 0-220 0" />

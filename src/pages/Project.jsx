@@ -12,7 +12,11 @@ export default function Project({ p, en }) {
       p.repo.startsWith('https') ? p.repo : github + '/' + p.repo,
     ],
     ['Backend', p.backend && github + '/' + p.backend],
-    ['Demo', p.demo],
+    [en ? 'Open site' : 'Abrir sitio', p.demo],
+    [
+      p.resource?.label[+en],
+      p.resource && github + '/' + p.repo + '/' + p.resource.path,
+    ],
   ]
   return (
     <article className="case wrap">
