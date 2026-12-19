@@ -9,18 +9,18 @@ export default function Project({ p, en }: { p: ProjectData; en: boolean }) {
   const index = projects.indexOf(p)
   const next = projects[(index + 1) % projects.length]
   const prev = projects[(index + projects.length - 1) % projects.length]
-  const links: [string | undefined, string | undefined][] = [
-    [
+  const links: [string, string][] = []
+  if ('repo' in p) {
+    links.push([
       p.backend ? 'Frontend' : 'GitHub',
       p.repo.startsWith('https') ? p.repo : github + '/' + p.repo,
-    ],
-    ['Backend', p.backend && github + '/' + p.backend],
-    [en ? 'Open site' : 'Abrir sitio', p.demo],
-    [
-      p.resource?.label[+en],
-      p.resource && github + '/' + p.repo + '/' + p.resource.path,
-    ],
-  ]
+    ])
+    if (p.backend) links.push(['Backend', github + '/' + p.backend])
+    if (p.resource) {
+      links.push([p.resource.label[+en], github + '/' + p.repo + '/' + p.resource.path])
+    }
+  }
+  if (p.demo) links.push([en ? 'Open site' : 'Abrir sitio', p.demo])
   return (
     <article className="case wrap">
       <div className="caseTop">
@@ -39,14 +39,11 @@ export default function Project({ p, en }: { p: ProjectData; en: boolean }) {
           <small>{en ? 'Technologies' : 'Tecnologías'}</small>
           <p>{p.stack.join(' · ')}</p>
           <div className="sources">
-            {links.map(
-              ([text, url]) =>
-                url && (
-                  <a key={text} href={url} target="_blank" rel="noreferrer">
-                    {text} <FiArrowUpRight />
-                  </a>
-                ),
-            )}
+            {links.map(([text, url]) => (
+              <a key={text} href={url} target="_blank" rel="noreferrer">
+                {text} <FiArrowUpRight />
+              </a>
+            ))}
           </div>
         </aside>
         <div className="copy">

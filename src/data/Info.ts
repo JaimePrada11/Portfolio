@@ -3,19 +3,41 @@ export const github = 'https://github.com/JaimePrada11'
 export const linkedin = 'https://www.linkedin.com/in/jprada11/'
 
 export type Translation = [es: string, en: string]
-export interface ProjectData {
+export type ProjectData = {
   title: string
   titleEn?: string
-  repo: string
   stack: string[]
   description: Translation
   workflow: Translation
   implementation: Translation
-  demo?: string
-  backend?: string
-  resource?: { label: Translation; path: string }
-}
+} & (
+  | {
+      repo: string
+      demo?: string
+      backend?: string
+      resource?: { label: Translation; path: string }
+    }
+  | { id: string; demo: string }
+)
 export const projects: ProjectData[] = [
+  {
+    id: 'fenn',
+    title: 'Fenn',
+    demo: 'https://fenn-web.vercel.app/',
+    stack: ['React', 'Expo', 'NestJS', 'Prisma', 'PostgreSQL', 'SQLite'],
+    description: [
+      'Aplicación web y móvil para saber cuánto puedes gastar este mes, ahorrar para una meta y dividir cuentas con otras personas.',
+      'A web and mobile app for tracking what you can spend this month, saving for a goal and splitting bills with others.',
+    ],
+    workflow: [
+      'En Android, Fenn puede registrar compras a partir de las alertas del banco. Si pagas una cena en grupo, puedes dividir el gasto y consultar cuánto te debe cada persona.',
+      'On Android, Fenn can log purchases from bank notifications. If you pay for a group dinner, you can split the bill and see how much each person owes you.',
+    ],
+    implementation: [
+      'La web usa React y la aplicación móvil utiliza Expo. Cuando no hay conexión, la app guarda los movimientos en SQLite. Al recuperar la conexión, los sincroniza con la API de NestJS sin duplicarlos. Prisma gestiona los datos en PostgreSQL.',
+      'The web app uses React and the mobile app uses Expo. When offline, the app stores transactions in SQLite. Once reconnected, it syncs them with the NestJS API without creating duplicates. Prisma manages the data in PostgreSQL.',
+    ],
+  },
   {
     title: 'Caribe Jazz Kids',
     repo: 'erp-cjk-backend',

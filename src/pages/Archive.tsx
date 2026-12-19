@@ -72,7 +72,7 @@ export default function Archive({ en }: { en: boolean }) {
       {results.map((p) => (
         <Link
           className="record"
-          key={p.repo}
+          key={projectId(p)}
           id={projectId(p)}
           to={projectUrl(p)}
         >

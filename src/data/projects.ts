@@ -1,7 +1,7 @@
 import { projects, type ProjectData } from './Info'
 
 export const projectId = (project: ProjectData) =>
-  project.repo.split('/').at(-1)!
+  'id' in project ? project.id : project.repo.split('/').at(-1)!
 export const projectNumber = (project: ProjectData) =>
   String(projects.indexOf(project) + 1).padStart(2, '0')
 export const projectUrl = (project: ProjectData) =>

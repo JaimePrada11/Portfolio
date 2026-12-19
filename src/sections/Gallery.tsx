@@ -70,7 +70,7 @@ export default function Gallery({ en }: { en: boolean }) {
           {projects.map((project) => (
             <Link
               className="exhibit"
-              key={project.repo}
+              key={projectUrl(project)}
               to={projectUrl(project)}
             >
               <Poster project={project} number={projectNumber(project)} />

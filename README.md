@@ -6,8 +6,9 @@ Soy desarrollador Full Stack. Me formé en mantenimiento de equipos biomédicos 
 
 ## Proyectos
 
-En este portafolio presento seis proyectos. Cada ficha explica el problema que resuelve, cómo se usa y qué decisiones técnicas tomé.
+Cada ficha explica el problema que resuelve el proyecto, cómo se usa y qué decisiones técnicas tomé.
 
+- **[Fenn](https://fenn-web.vercel.app/)** permite controlar gastos, planificar el ahorro y dividir cuentas desde la web y el móvil.
 - **Caribe Jazz Kids** reúne los horarios, estudiantes y pagos de una escuela de música.
 - **Entry System** registra accesos a edificios corporativos.
 - **PetPulse** organiza las citas y el historial de mascotas en una clínica veterinaria.

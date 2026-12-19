@@ -8,6 +8,7 @@ import casePhoto from '../assets/valores.jpg'
 import servers from '../assets/database.jpg'
 
 const covers: Record<string, [string | null, string]> = {
+  fenn: [null, 'guilloche'],
   'erp-cjk-backend': [null, 'vinyl'],
   AccessSystem: [eye, 'lens'],
   PetPulse: [cat, 'lunar'],
@@ -30,6 +31,27 @@ export function Poster({
       {photo && <img loading="lazy" src={photo} alt="" />}
       <svg viewBox="0 0 360 420" fill="none" stroke="currentColor">
         <path d="M14 22h16m-8 -8v16M330 22h16m-8 -8v16M14 398h16m-8 -8v16M330 398h16m-8 -8v16" />
+        {style === 'guilloche' && (
+          <g transform="translate(180 210) rotate(-18)">
+            {Array.from({ length: 84 }, (_, i) => (
+              <ellipse
+                key={i}
+                rx="88"
+                ry="40"
+                cx="87"
+                transform={`rotate(${(i * 360) / 84}) rotate(22 87 0)`}
+                strokeWidth=".65"
+              />
+            ))}
+            <circle r="68" fill="#1b1b19" />
+            <circle r="62" strokeDasharray="1 2" strokeWidth="5" />
+            <path
+              d="M-22 42V-42H36L26-24H-3V-7H24L14 11H-3V42Z"
+              fill="currentColor"
+              stroke="none"
+            />
+          </g>
+        )}
         {style === 'lunar' && (
           <g transform="rotate(-27 180 210)">
             {[68, 77, 86].map((r) => (
