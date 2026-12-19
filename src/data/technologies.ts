@@ -4,6 +4,14 @@ import { FaJava } from 'react-icons/fa'
 import { FiCpu, FiDatabase, FiGitBranch, FiShare2 } from 'react-icons/fi'
 import {
   SiReact,
+  SiNextdotjs,
+  SiExpo,
+  SiPrisma,
+  SiSupabase,
+  SiRender,
+  SiVercel,
+  SiSqlite,
+  SiRedis,
   SiJavascript,
   SiTypescript,
   SiHtml5,
@@ -50,10 +58,19 @@ export const technologies: {
     name: ['Frontend', 'Frontend'],
     items: [
       [SiReact, 'React'],
+      [SiNextdotjs, 'Next.js'],
       [SiHtml5, 'HTML5'],
       [SiCss3, 'CSS'],
       [SiTailwindcss, 'Tailwind CSS'],
       [SiVite, 'Vite'],
+    ],
+  },
+  {
+    name: ['Desarrollo móvil', 'Mobile development'],
+    items: [
+      [SiReact, 'React Native'],
+      [SiExpo, 'Expo'],
+      [SiSqlite, 'SQLite'],
     ],
   },
   {
@@ -72,8 +89,18 @@ export const technologies: {
       [SiPostgresql, 'PostgreSQL'],
       [SiMysql, 'MySQL'],
       [SiMongodb, 'MongoDB'],
+      [SiRedis, 'Redis'],
+      [SiPrisma, 'Prisma'],
       [SiPandas, 'pandas'],
       [SiSqlalchemy, 'SQLAlchemy'],
+    ],
+  },
+  {
+    name: ['Infraestructura', 'Infrastructure'],
+    items: [
+      [SiSupabase, 'Supabase'],
+      [SiRender, 'Render'],
+      [SiVercel, 'Vercel'],
     ],
   },
   {
