@@ -1,8 +1,18 @@
-# React + Vite
+# Jaime Prada · Portafolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Sitio bilingüe en React y Vite. El idioma inicial es español y la selección se conserva en el navegador.
 
-Currently, two official plugins are available:
+## Desarrollo local
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Con Node.js 22 o 24, ejecuta `npm ci` y luego `npm run dev`.
+
+## Contenido
+
+- `src/local/Info.js` contiene proyectos, certificados y datos de contacto. Los primeros tres proyectos aparecen destacados.
+- `src/App.jsx` contiene las secciones, textos y tecnologías.
+- `src/components/Knot.jsx` dibuja la ilustración de portada con Canvas.
+- `src/index.css` y `src/App.css` definen el tema y los estilos adaptables.
+
+## Producción
+
+Ejecuta `npm run build` y publica el contenido de `dist/` en un alojamiento estático.
