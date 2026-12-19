@@ -174,12 +174,11 @@ figcaption button {
   .cover {
     display: flex;
     flex-direction: column;
-    padding: 28px 0 20px;
-    gap: 22px;
+    padding: 20px 0 30px;
+    gap: 18px;
   }
   .title {
-    width: 100%;
-    padding: 0;
+    display: contents;
   }
   .edition {
     font-size: 11px;
@@ -188,20 +187,38 @@ figcaption button {
     width: 44px;
   }
   .title h1 {
-    font-size: 30vw;
-    margin: 18px 0 8px;
+    font-size: 18.1vw;
+    margin: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .title h1 br {
+    display: none;
+  }
+  .title .asterisk {
+    margin: 0;
+    width: .51em;
+    height: .51em;
+  }
+  .specialty {
+    order: 1;
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
   }
   .title p {
-    font-size: 21px;
+    font-size: clamp(23px, 6.7vw, 34px);
+    line-height: 1.2;
   }
   figure {
-    gap: 14px;
+    gap: 10px;
   }
   .plate {
-    height: min(87vw, 450px);
+    height: clamp(75vw, 49svh, min(104vw, 480px));
+    min-height: 0;
   }
   .sun {
-    width: min(74%, 390px);
+    width: min(78%, 390px);
     left: 50%;
     transform: translate(-50%, -50%);
   }
@@ -214,7 +231,7 @@ figcaption button {
   .down {
     position: absolute;
     z-index: 2;
-    top: 30px;
+    top: 20px;
     right: 0;
     padding: 0;
     height: auto;
@@ -223,6 +240,15 @@ figcaption button {
   }
   .down svg {
     font-size: 15px;
+  }
+  figcaption button {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+  }
+  figcaption {
+    border-top: 0;
+    padding: 0;
   }
 }
 @media (max-width: 355px) {

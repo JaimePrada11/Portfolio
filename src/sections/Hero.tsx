@@ -14,11 +14,13 @@ export default function Hero({ en }: { en: boolean }) {
           <span className="asterisk" aria-hidden="true" /> <br />
           Prada
         </h1>
-        <p>{en ? 'Full Stack Developer' : 'Desarrollador Full Stack'}</p>
-        <Link className="focus" to="/#work">
-          {en ? 'Automation & AI agents' : 'Automatización y agentes de IA'}{' '}
-          <FiArrowDown />
-        </Link>
+        <div className="specialty">
+          <p>{en ? 'Full Stack Developer' : 'Desarrollador Full Stack'}</p>
+          <Link className="focus" to="/#work">
+            {en ? 'Automation & AI agents' : 'Automatización y agentes de IA'}{' '}
+            <FiArrowDown />
+          </Link>
+        </div>
       </div>
       <Plate en={en} />
       <Link className="down" to="/#work">
