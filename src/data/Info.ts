@@ -10,6 +10,8 @@ export type ProjectData = {
   description: Translation
   workflow: Translation
   implementation: Translation
+  overview?: Translation
+  deployment?: Translation
 } & (
   | {
       repo: string
@@ -24,18 +26,29 @@ export const projects: ProjectData[] = [
     id: 'fenn',
     title: 'Fenn',
     demo: 'https://fenn-web.vercel.app/',
-    stack: ['React', 'Expo', 'NestJS', 'Prisma', 'PostgreSQL', 'SQLite'],
+    stack: [
+      'React', 'React Native', 'Expo', 'NestJS', 'Prisma', 'PostgreSQL',
+      'Supabase', 'SQLite', 'Redis', 'Docker', 'Render', 'Vercel',
+    ],
     description: [
-      'Aplicación web y móvil para saber cuánto puedes gastar este mes, ahorrar para una meta y dividir cuentas con otras personas.',
-      'A web and mobile app for tracking what you can spend this month, saving for a goal and splitting bills with others.',
+      'Fenn reúne los gastos personales y las cuentas compartidas en una app web y móvil. Su punto de partida es una pregunta cotidiana: ¿cuánto puedo gastar de aquí a fin de mes?',
+      'Fenn brings personal spending and shared expenses together on web and mobile. It starts with an everyday question: how much can I spend before the end of the month?',
+    ],
+    overview: [
+      'El saldo que ves en el banco puede incluir el arriendo de mañana, el dinero que apartaste para un viaje y una cena que pagaste por todo el grupo. Diseñé Fenn para que puedas distinguir qué dinero está disponible, qué pagos vienen y cuánto te deben.',
+      'Your bank balance might include tomorrow’s rent and the money you set aside for a trip. It might also reflect a dinner you paid for on behalf of your friends. I designed Fenn to show what you can spend, what’s coming due and what others owe you.',
     ],
     workflow: [
-      'En Android, Fenn puede registrar compras a partir de las alertas del banco. Si pagas una cena en grupo, puedes dividir el gasto y consultar cuánto te debe cada persona.',
-      'On Android, Fenn can log purchases from bank notifications. If you pay for a group dinner, you can split the bill and see how much each person owes you.',
+      'Imagina que pagas $120.000 por una cena entre cuatro. En Android, si das permiso, Fenn puede registrar la compra desde la notificación del banco sin pedirte la clave. Al repartir la cuenta en partes iguales, ves los $30.000 que te corresponden y los $90.000 pendientes de cobro. Así puedes seguir cada deuda sin reconstruir la cuenta en el chat del grupo.',
+      'Imagine paying COP 120,000 for dinner for four. With your permission, Fenn can record the purchase from an Android bank notification without asking for your banking password. Split the bill equally and you can see your COP 30,000 share and the COP 90,000 still owed to you. You can track each balance without combing through the group chat.',
     ],
     implementation: [
-      'La web usa React y la aplicación móvil utiliza Expo. Cuando no hay conexión, la app guarda los movimientos en SQLite. Al recuperar la conexión, los sincroniza con la API de NestJS sin duplicarlos. Prisma gestiona los datos en PostgreSQL.',
-      'The web app uses React and the mobile app uses Expo. When offline, the app stores transactions in SQLite. Once reconnected, it syncs them with the NestJS API without creating duplicates. Prisma manages the data in PostgreSQL.',
+      'Uno de los retos fue que una compra se registrara una sola vez, incluso si el teléfono perdía señal en mitad del proceso. En la app de React Native con Expo, los movimientos se guardan en SQLite y quedan en una cola de sincronización. Cuando vuelve la conexión, la API de NestJS reconoce los reintentos y evita duplicar el gasto.',
+      'One challenge was recording a purchase exactly once, even when the phone lost signal midway through a request. The React Native app uses Expo and stores transactions locally in SQLite with a sync queue. When the connection returns, the NestJS API recognizes retries and prevents duplicate charges in the ledger.',
+    ],
+    deployment: [
+      'La web, desarrollada con React y Vite, está publicada en Vercel. Tanto la web como la app móvil se conectan a la misma API desplegada en Render. La API usa Prisma para leer y actualizar las cuentas, los movimientos y las metas en PostgreSQL, alojado en Supabase. Para desarrollar en local, uso Docker Compose con PostgreSQL y Redis.',
+      'The React and Vite website runs on Vercel. Both the website and the mobile app connect to the same API hosted on Render. The API uses Prisma to read and update accounts, transactions and savings goals in a PostgreSQL database hosted on Supabase. For local development, I run PostgreSQL and Redis with Docker Compose.',
     ],
   },
   {

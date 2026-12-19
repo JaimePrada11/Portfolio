@@ -34,6 +34,7 @@ export default function Project({ p, en }: { p: ProjectData; en: boolean }) {
       </div>
       <h1>{projectTitle(p, en)}</h1>
       <div className="caseBody">
+        <p className="caseIntro">{p.description[+en]}</p>
         <aside>
           <Poster project={p} number={projectNumber(p)} />
           <small>{en ? 'Technologies' : 'Tecnologías'}</small>
@@ -47,11 +48,17 @@ export default function Project({ p, en }: { p: ProjectData; en: boolean }) {
           </div>
         </aside>
         <div className="copy">
-          <p>{p.description[+en]}</p>
+          {p.overview && <p>{p.overview[+en]}</p>}
           <h2>{en ? 'How it works' : 'Cómo funciona'}</h2>
           <p>{p.workflow[+en]}</p>
           <h2>{en ? 'Implementation' : 'Implementación'}</h2>
           <p>{p.implementation[+en]}</p>
+          {p.deployment && (
+            <>
+              <h2>{en ? 'Infrastructure & deployment' : 'Infraestructura y despliegue'}</h2>
+              <p>{p.deployment[+en]}</p>
+            </>
+          )}
         </div>
       </div>
       <div className="adjacent">
