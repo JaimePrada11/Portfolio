@@ -1,26 +1,124 @@
 import { useState } from 'react'
-import { FiArrowUpRight } from 'react-icons/fi'
+import { FiArrowUpRight, FiArrowRight, FiArrowLeft } from 'react-icons/fi'
 import { projects, github } from '../local/Info'
+import cat from '../assets/gato2.jpg'
+import flower from '../assets/flor.jpg'
+import chest from '../assets/torax.jpg'
+import parking from '../assets/CampusParking.png'
+import delicias from '../assets/DeliciasFood.png'
+import starwars from '../assets/StarwarsApi.png'
 
+export const artwork = {
+  PetPulse: cat,
+  'erp-cjk-backend': flower,
+  'payment-links': chest,
+}
+const screenshots = {
+  CampusParking: parking,
+  DeliciasFood: delicias,
+  Proyecto_JavaScript_RinconAlejandroPradaJaime: starwars,
+}
 const tools = [...new Set(projects.flatMap((p) => p.stack))].sort()
 const idOf = (p) => p.repo.split('/').at(-1)
+const num = (p) => String(projects.indexOf(p) + 1).padStart(2, '0')
+const params = new URLSearchParams(location.search)
+const selected = projects.find((p) => idOf(p) === params.get('proyecto'))
+export const projectUrl = (p) =>
+  './proyectos.html?proyecto=' + encodeURIComponent(idOf(p))
+const normalize = (value) =>
+  value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+
+function Project({ p, en }) {
+  const index = projects.indexOf(p)
+  const next = projects[(index + 1) % projects.length]
+  const prev = projects[(index + projects.length - 1) % projects.length]
+  const image = artwork[p.repo] || screenshots[idOf(p)]
+  const links = [
+    [
+      p.backend ? 'Frontend' : 'GitHub',
+      p.repo.startsWith('https') ? p.repo : github + '/' + p.repo,
+    ],
+    ['Backend', p.backend && github + '/' + p.backend],
+    ['Demo', p.demo],
+  ]
+  return (
+    <article className="case wrap">
+      <div className="caseTop">
+        <a href="./proyectos.html">
+          <FiArrowLeft />
+          {en ? 'All projects' : 'Todos los proyectos'}
+        </a>
+        <small>
+          {num(p)} / {projects.length}
+        </small>
+      </div>
+      <h1>{p.title}</h1>
+      <div className="caseBody">
+        <aside>
+          {image && (
+            <img
+              className={artwork[p.repo] ? 'artprint' : ''}
+              src={image}
+              alt={artwork[p.repo] ? '' : p.title}
+            />
+          )}
+          <small>{en ? 'Technologies' : 'Tecnologías'}</small>
+          <p>{p.stack.join(' · ')}</p>
+          <div className="sources">
+            {links.map(
+              ([text, url]) =>
+                url && (
+                  <a key={text} href={url} target="_blank" rel="noreferrer">
+                    {text} <FiArrowUpRight />
+                  </a>
+                ),
+            )}
+          </div>
+        </aside>
+        <div className="copy">
+          <p>{p.description[+en]}</p>
+          <h2>{en ? 'How it works' : 'Cómo funciona'}</h2>
+          <p>{p.workflow[+en]}</p>
+          <h2>{en ? 'Implementation' : 'Implementación'}</h2>
+          <p>{p.implementation[+en]}</p>
+        </div>
+      </div>
+      <div className="adjacent">
+        <a href={projectUrl(prev)}>
+          <FiArrowLeft />
+          {prev.title}
+        </a>
+        <a href={projectUrl(next)}>
+          {next.title}
+          <FiArrowRight />
+        </a>
+      </div>
+    </article>
+  )
+}
 
 export default function Archive({ en }) {
   const [filter, setFilter] = useState('')
   const [query, setQuery] = useState('')
+  if (selected) return <Project p={selected} en={en} />
   const results = projects.filter(
     (p) =>
       (!filter || p.stack.includes(filter)) &&
-      [p.title, p.description[+en], ...p.stack]
-        .join(' ')
-        .toLowerCase()
-        .includes(query.trim().toLowerCase()),
+      normalize(
+        [
+          p.title,
+          ...p.description,
+          ...p.workflow,
+          ...p.implementation,
+          ...p.stack,
+        ].join(' '),
+      ).includes(normalize(query.trim())),
   )
   return (
     <section className="archive wrap">
       <h1>
         {en ? 'Projects' : 'Proyectos'}
-        <sup>({projects.length})</sup>
+        <sup aria-live="polite">({results.length})</sup>
       </h1>
       <div className="filters">
         <input
@@ -49,41 +147,15 @@ export default function Archive({ en }) {
         </p>
       )}
       {results.map((p) => (
-        <details
-          key={p.repo}
-          id={idOf(p)}
-          open={location.hash === '#' + idOf(p)}
-        >
-          <summary>
-            <small>{String(projects.indexOf(p) + 1).padStart(2, '0')}</small>
+        <a className="record" key={p.repo} id={idOf(p)} href={projectUrl(p)}>
+          <small>{num(p)}</small>
+          <div>
             <h3>{p.title}</h3>
-            <small>{p.stack.join(' / ')}</small>
-          </summary>
-          <div className="entry">
             <p>{p.description[+en]}</p>
-            <a
-              target="_blank"
-              rel="noreferrer"
-              href={p.repo.startsWith('https') ? p.repo : github + '/' + p.repo}
-            >
-              {p.backend ? 'Frontend' : 'GitHub'} <FiArrowUpRight />
-            </a>
-            {p.backend && (
-              <a
-                target="_blank"
-                rel="noreferrer"
-                href={github + '/' + p.backend}
-              >
-                Backend <FiArrowUpRight />
-              </a>
-            )}
-            {p.demo && (
-              <a target="_blank" rel="noreferrer" href={p.demo}>
-                Demo <FiArrowUpRight />
-              </a>
-            )}
           </div>
-        </details>
+          <small>{p.stack.join(' / ')}</small>
+          <FiArrowUpRight />
+        </a>
       ))}
     </section>
   )

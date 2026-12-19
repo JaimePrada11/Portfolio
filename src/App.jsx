@@ -12,10 +12,8 @@ import { projects, certificates, email, linkedin, github } from './local/Info'
 import skull from './assets/cabeza.jpg'
 import heart from './assets/corazon.jpg'
 import flower from './assets/flor.jpg'
-import cat from './assets/gato2.jpg'
-import chest from './assets/torax.jpg'
 import portrait from './assets/me.jpg'
-import Archive from './components/Archive'
+import Archive, { artwork, projectUrl } from './components/Archive'
 import './App.css'
 
 const archive = location.pathname.endsWith('/proyectos.html')
@@ -24,10 +22,8 @@ const plates = [
   [heart, 'Pulso', 'Pulse'],
   [flower, 'Origen', 'Origin'],
 ]
-const featured = [cat, flower, chest]
+const featured = projects.filter((p) => artwork[p.repo])
 const number = (n) => String(n).padStart(2, '0')
-const projectUrl = (project) =>
-  './proyectos.html#' + project.repo.split('/').at(-1)
 
 function Header({ en, toggle }) {
   const [open, setOpen] = useState(false)
@@ -128,6 +124,10 @@ function Home({ en }) {
             Prada
           </h1>
           <p>{en ? 'Full Stack Developer' : 'Desarrollador Full Stack'}</p>
+          <a className="focus" href="./#skills">
+            {en ? 'Automation & AI agents' : 'Automatización y agentes de IA'}{' '}
+            <FiArrowDown />
+          </a>
         </div>
         <Plate en={en} />
         <a className="down" href="#work">
@@ -141,8 +141,8 @@ function Home({ en }) {
             01 / {en ? 'Selected work' : 'Selección de proyectos'}
           </div>
           <div className="works">
-            {featured.map((img, i) => {
-              const project = projects[i]
+            {featured.map((project) => {
+              const img = artwork[project.repo]
               return (
                 <a href={projectUrl(project)} key={project.repo}>
                   <div className="print">
@@ -154,6 +154,9 @@ function Home({ en }) {
                   </h3>
                   <p>{project.description[+en]}</p>
                   <small>{project.stack.join(' / ')}</small>
+                  <span className="read">
+                    {en ? 'View project' : 'Ver proyecto'} <FiArrowRight />
+                  </span>
                 </a>
               )
             })}
@@ -176,8 +179,8 @@ function Home({ en }) {
             </h2>
             <p>
               {en
-                ? 'I trained in biomedical equipment maintenance. Now I build applications that connect people with the information they need, from a pet’s medical history to a music school’s finances.'
-                : 'Me formé en mantenimiento de equipos biomédicos. Hoy desarrollo aplicaciones para que las personas puedan consultar y gestionar información tan distinta como la historia clínica de una mascota o las finanzas de una escuela de música.'}
+                ? 'I trained in biomedical equipment maintenance. Today I develop web applications, connect systems with n8n and automate repetitive tasks with Rocketbot. I also build AI agents with LangGraph.'
+                : 'Me formé en mantenimiento de equipos biomédicos. Hoy desarrollo aplicaciones web, conecto sistemas con n8n y automatizo tareas repetitivas con Rocketbot. También construyo agentes de IA con LangGraph.'}
             </p>
             <div className="certs">
               {certificates.map(([company, title, year, id]) => (
@@ -197,10 +200,18 @@ function Home({ en }) {
             </div>
           </div>
         </div>
-        <div className="eyebrow">
+        <div className="eyebrow" id="skills">
           03 / {en ? 'Services & tools' : 'Servicios y tecnologías'}
         </div>
         {[
+          [
+            en ? 'Automation & RPA' : 'Automatización y RPA',
+            'n8n, Rocketbot, Zoho CRM',
+          ],
+          [
+            en ? 'Artificial intelligence' : 'Inteligencia artificial',
+            en ? 'AI agents with LangGraph' : 'Agentes de IA con LangGraph',
+          ],
           [
             en ? 'Web interfaces' : 'Interfaces web',
             'React, JavaScript, HTML, CSS, Tailwind',
@@ -210,7 +221,6 @@ function Home({ en }) {
             en ? 'Data modeling' : 'Modelado de datos',
             'PostgreSQL, MySQL, SQLAlchemy',
           ],
-          [en ? 'Automation' : 'Automatización', 'LangGraph, Zoho CRM'],
         ].map(([title, tools]) => (
           <div key={title} className="service">
             <h3>{title}</h3>
@@ -228,8 +238,11 @@ export default function App() {
     document.documentElement.lang = en ? 'en' : 'es'
     localStorage.setItem('lang', document.documentElement.lang)
     document.title = archive
-      ? (en ? 'Project archive' : 'Archivo de proyectos') + ' — Jaime Prada'
-      : 'Jaime Prada — Full Stack Developer'
+      ? (document.querySelector('.case h1')?.textContent ||
+          (en ? 'Project archive' : 'Archivo de proyectos')) + ' — Jaime Prada'
+      : en
+        ? 'Jaime Prada — Full Stack, Automation & AI'
+        : 'Jaime Prada — Full Stack, automatización e IA'
   }, [en])
   useEffect(() => {
     if (location.hash)
