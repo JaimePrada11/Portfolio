@@ -11,7 +11,7 @@ function contours(index) {
   let k = 0
   for (let i = 0; i < lines; i++) {
     const t = i / (lines - 1)
-    const angle = ([t * 165, -15, t * 540, t * 180][index] * Math.PI) / 180
+    const angle = ([t * 165, -15, t * 540, t * 180][index % 4] * Math.PI) / 180
     const cos = Math.cos(angle),
       sin = Math.sin(angle)
     for (let j = 0; j <= samples; j++) {

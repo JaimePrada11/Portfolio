@@ -1,4 +1,3 @@
-figcaption,
 .edition {
   display: flex;
   align-items: center;
@@ -78,9 +77,6 @@ figure {
   gap: 30px;
 }
 .plate {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
   min-height: min(42vw, 700px);
 }
 .sun {
@@ -101,13 +97,13 @@ figure {
   filter: grayscale(1) invert(1) contrast(1.95);
   mix-blend-mode: screen;
 }
-.plate-0 img {
+.plate img.plate-0 {
   mask-image: linear-gradient(black 73%, transparent 89%);
 }
-.plate-1 img {
+.plate img.plate-1 {
   filter: grayscale(1) contrast(1.18) brightness(1.6);
 }
-.plate-2 img {
+.plate img.plate-2 {
   transform: scale(0.86);
 }
 .plate i {
@@ -149,9 +145,7 @@ figcaption,
   border-top: 1px solid var(--line);
   padding-top: 16px;
 }
-figcaption span {
-  margin-right: auto;
-}
+
 figcaption button {
   font-size: 26px;
   padding: 4px 10px;
@@ -164,7 +158,7 @@ figcaption button {
   color: var(--red);
   font-size: 25px;
 }
-.plate-0 img {
+.plate img.plate-0 {
   filter: grayscale(1) invert(1) brightness(0.69) contrast(2.7) brightness(0.95);
   transform: scale(1.12) translateY(5.2%);
 }
@@ -254,5 +248,35 @@ figcaption button {
 @media (max-width: 700px) {
   .focus {
     font-size: 12px;
+  }
+}
+
+.progress {
+  position: absolute;
+  left: 0;
+  top: -1px;
+  height: 2px;
+  width: 100%;
+  background: var(--red);
+  transform-origin: left;
+  animation: progress linear forwards;
+}
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (max-width: 440px) {
+  figcaption button {
+    padding: 6px;
+    font-size: 22px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .progress {
+    display: none;
   }
 }

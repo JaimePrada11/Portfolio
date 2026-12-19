@@ -1,92 +1,102 @@
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source('./');
 @import '@fontsource-variable/manrope';
 @import '@fontsource/anton/latin-400.css';
 @import '@fontsource/ibm-plex-mono/latin-500.css';
-:root {
-  --red: #ff1829;
-  --red-dark: #ba0016;
-  --paper: #eeeae0;
-  --black: #10100f;
-  --line: #ffffff44;
-  --mono: 'IBM Plex Mono', monospace;
-  --display: 'Anton', sans-serif;
-  font:
-    500 16px 'Manrope Variable',
-    sans-serif;
-  background: var(--black);
-  color: var(--paper);
-  scroll-behavior: smooth;
+@theme inline {
+  --color-ink: var(--black);
+  --color-accent: var(--red);
+  --color-paper: var(--paper);
+  --font-display: var(--display);
+  --font-mono: var(--mono);
 }
-* {
-  box-sizing: border-box;
-}
-body,
-h1,
-h2,
-h3,
-p,
-figure {
-  margin: 0;
-}
-button,
-a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5em;
-  text-decoration: none;
-  color: inherit;
-  cursor: pointer;
-  transition: color 0.2s;
-}
-button {
-  background: none;
-  border: none;
-  padding: 0;
-  font: inherit;
-}
-a:hover,
-button:hover,
-summary:hover {
-  color: var(--red);
-}
-:focus-visible {
-  outline: 2px solid var(--red);
-  outline-offset: 4px;
-}
-svg {
-  flex: none;
-}
-h1,
-h2,
-h3 {
-  font: 400 1em/1 var(--display);
-  text-transform: uppercase;
-}
-h3 {
-  font-size: clamp(25px, 3vw, 52px);
-}
-p {
-  line-height: 1.65;
-}
-::selection {
-  background: var(--red);
-  color: black;
-}
-small,
-header,
-.edition,
-figcaption,
-.down,
-.eyebrow,
-.social,
-.serial,
-.entry a,
-sup {
-  font: 500 13px/1.4 var(--mono);
-  text-transform: uppercase;
-  letter-spacing: 0.045em;
-}
-@media (prefers-reduced-motion: reduce) {
+@layer base {
   :root {
-    scroll-behavior: auto;
+    --red: #ff1829;
+    --red-dark: #ba0016;
+    --paper: #eeeae0;
+    --black: #10100f;
+    --line: #ffffff44;
+    --mono: 'IBM Plex Mono', monospace;
+    --display: 'Anton', sans-serif;
+    font:
+      500 16px 'Manrope Variable',
+      sans-serif;
+    background: var(--black);
+    color: var(--paper);
+    scroll-behavior: smooth;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body,
+  h1,
+  h2,
+  h3,
+  p,
+  figure {
+    margin: 0;
+  }
+  button,
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  button {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+  }
+  a:hover,
+  button:hover,
+  summary:hover {
+    color: var(--red);
+  }
+  :focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 4px;
+  }
+  svg {
+    flex: none;
+  }
+  h1,
+  h2,
+  h3 {
+    font: 400 1em/1 var(--display);
+    text-transform: uppercase;
+  }
+  h3 {
+    font-size: clamp(25px, 3vw, 52px);
+  }
+  p {
+    line-height: 1.65;
+  }
+  ::selection {
+    background: var(--red);
+    color: black;
+  }
+  small,
+  header,
+  .edition,
+  figcaption,
+  .down,
+  .eyebrow,
+  .serial,
+  sup {
+    font: 500 13px/1.4 var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.045em;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      scroll-behavior: auto;
+    }
   }
 }

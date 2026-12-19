@@ -22,12 +22,7 @@
     margin-bottom: 32px;
   }
 }
-.studio {
-  display: grid;
-  grid-template-columns: 40% 54%;
-  gap: 6%;
-  align-items: start;
-}
+
 .diagram {
   position: relative;
   background: radial-gradient(#10100f44 0.7px, transparent 0.9px) center/15px
@@ -97,16 +92,8 @@
   height: 100%;
   pointer-events: none;
 }
-@media (max-width: 900px) {
-  .studio {
-    grid-template-columns: 36% 60%;
-    gap: 4%;
-  }
-}
+
 @media (max-width: 700px) {
-  .studio {
-    display: block;
-  }
   .diagram {
     width: min(68vw, 315px);
     margin: 0 auto 28px;

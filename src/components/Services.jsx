@@ -14,7 +14,7 @@ export function Services({ en }) {
         {en ? 'How can I help' : '¿En qué puedo ayudarte'}
         <span>?</span>
       </h2>
-      <div className="studio">
+      <div className="studio grid items-start grid-cols-[40%_54%] gap-[6%] max-[901px]:grid-cols-[36%_60%] max-[901px]:gap-[4%] max-[701px]:block">
         <Diagram index={preview ?? Math.max(0, index)} />
         <div>
           {offers.map(({ title, text, tools }, i) => (

@@ -36,7 +36,7 @@ function Approach({ en }) {
       <div id="como-trabajo" className="eyebrow">
         04 / {en ? 'How I work' : 'Cómo trabajo'}
       </div>
-      <div className="principles">
+      <div className="principles grid grid-cols-1 gap-6 min-[941px]:grid-cols-3 min-[941px]:gap-[4vw]">
         {principles.map(([title, text], i) => (
           <article key={title}>
             <small>0{i + 1} /</small>
@@ -52,7 +52,7 @@ export default function About({ en }) {
   return (
     <section className="wrap bio" id="bio">
       <div className="eyebrow">03 / {en ? 'About me' : 'Sobre mí'}</div>
-      <div className="story">
+      <div className="story grid grid-cols-1 min-[701px]:grid-cols-[34%_1fr]">
         <img loading="lazy" alt="Jaime Prada" src={portrait} />
         <div>
           <h2>

@@ -13,8 +13,7 @@ body:after {
   margin: auto;
 }
 header,
-nav,
-.social {
+nav {
   display: flex;
   align-items: center;
 }
@@ -66,37 +65,12 @@ nav a[aria-current]:before {
   background: var(--red);
 }
 
-.social a:last-child {
-  margin-left: auto;
+footer a:hover,
+footer button:hover {
+  color: var(--paper);
 }
-
-footer {
-  padding: 5vw 0 40px;
-  background: var(--red);
-  color: var(--black);
-}
-footer a:hover {
-  color: white;
-}
-footer .eyebrow:before {
-  background: currentColor;
-}
-.mail {
-  display: flex;
-  justify-content: space-between;
-  font: 400 min(16vw, 265px)/1 var(--display);
-  letter-spacing: -0.04em;
-  text-transform: uppercase;
-}
-.social {
-  margin-top: 4vw;
-  padding-top: 24px;
-  border-top: 1px solid;
-  gap: 4vw;
-  flex-wrap: wrap;
-}
-.social svg {
-  font-size: 24px;
+footer :focus-visible {
+  outline-color: var(--black);
 }
 @media (max-width: 900px) {
   nav {
@@ -134,18 +108,8 @@ footer .eyebrow:before {
     border-bottom: 1px solid var(--line);
     font-size: 16px;
   }
-  footer {
-    padding-block: 44px;
-  }
+
   .eyebrow {
     margin-bottom: 26px;
-  }
-
-  .social {
-    font-size: 11px;
-    gap: 20px;
-  }
-  .social a:first-child {
-    width: 100%;
   }
 }

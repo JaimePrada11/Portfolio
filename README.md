@@ -1,6 +1,6 @@
 # Jaime Prada · Portafolio
 
-Portafolio bilingüe desarrollado con React y Vite. La selección de idioma se conserva en el navegador.
+Portafolio bilingüe desarrollado con React, Vite y Tailwind CSS 4. La selección de idioma se conserva en el navegador.
 
 ## Desarrollo
 
@@ -16,9 +16,9 @@ Con Node.js 22 o 24, ejecuta `npm ci` y `npm run dev`. Para probar la versión d
 
 ## Cambios de contenido
 
-Añade proyectos en `src/local/Info.js`. Escribe los textos de cada campo en español e inglés, en ese orden. El nombre del repositorio identifica la ficha, por ejemplo `proyectos.html?proyecto=PetPulse`. Usa ese nombre como clave en `covers` dentro de `src/components/Poster.jsx` para asignar una ilustración personalizada.
+Añade proyectos en `src/local/Info.js`. Escribe los textos de cada campo en español e inglés, en ese orden. El nombre del repositorio identifica la ficha, por ejemplo `proyectos.html?proyecto=PetPulse`. Para enlazar documentación, pruebas o informes, añade un campo `resource` con `label` en ambos idiomas y `path` relativo al repositorio. Usa el nombre del repositorio como clave en `covers` dentro de `src/components/Poster.jsx` para asignar una ilustración personalizada.
 
-Los servicios se editan en `src/local/services.js`. Las ilustraciones se dibujan en `src/components/Diagram.jsx`.
+Los servicios se editan en `src/local/services.js`. Las ilustraciones se dibujan en `src/components/Diagram.jsx`. La rotación de la portada se configura en `src/components/Plate.jsx` y respeta la preferencia de movimiento reducido.
 
 ## Publicación
 

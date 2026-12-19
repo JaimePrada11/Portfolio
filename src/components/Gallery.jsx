@@ -40,7 +40,8 @@ export default function Gallery({ en }) {
             <FiArrowUpRight />
           </a>
           <small>
-            {String(start + 1).padStart(2, '0')} / {projects.length}
+            {String(start + 1).padStart(2, '0')} /{' '}
+            {String(projects.length).padStart(2, '0')}
           </small>
           <button
             onClick={() => slide(-1)}
