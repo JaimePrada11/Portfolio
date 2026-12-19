@@ -1,25 +1,46 @@
-# Jaime Prada · Portafolio
+# Jaime Prada
 
-Portafolio bilingüe desarrollado con React, Vite y Tailwind CSS 4. La selección de idioma se conserva en el navegador.
+Soy desarrollador Full Stack. Me formé en mantenimiento de equipos biomédicos y hoy desarrollo aplicaciones web, analizo datos y automatizo procesos. Trabajo con n8n y Rocketbot para conectar herramientas y con LangGraph para crear agentes de IA.
 
-## Desarrollo
+[Portafolio](https://portfolio-liard-five-64.vercel.app/) · [GitHub](https://github.com/JaimePrada11) · [LinkedIn](https://www.linkedin.com/in/jprada11/)
 
-Con Node.js 22 o 24, ejecuta `npm ci` y `npm run dev`. Para probar la versión de producción, ejecuta `npm run build` y después `npm run preview`.
+## Proyectos
 
-## Estructura
+En este portafolio presento seis proyectos. Cada ficha explica el problema que resuelve, cómo se usa y qué decisiones técnicas tomé.
 
-- `src/App.jsx` gestiona la navegación entre páginas y el idioma.
-- `src/pages/` contiene la portada, el archivo y la ficha de proyecto.
-- `src/components/` reúne las secciones de la portada, la navegación y las ilustraciones compartidas.
-- `src/local/` contiene los datos y las funciones para generar enlaces a los proyectos.
-- `src/index.css` define la tipografía y los colores. `src/App.css` importa las hojas de estilo de cada sección desde `src/styles/`.
+- **Caribe Jazz Kids** reúne los horarios, estudiantes y pagos de una escuela de música.
+- **Entry System** registra accesos a edificios corporativos.
+- **PetPulse** organiza las citas y el historial de mascotas en una clínica veterinaria.
+- **Análisis de ventas** permite comparar ventas y facturación por periodo, cliente y equipo.
+- **WeTravel** conecta a viajeros que comparten fotos y experiencias.
+- **MicroPOS** gestiona el catálogo de productos de un punto de venta.
 
-## Cambios de contenido
+## Desarrollo local
 
-Añade proyectos en `src/local/Info.js`. Escribe los textos de cada campo en español e inglés, en ese orden. El nombre del repositorio identifica la ficha, por ejemplo `proyectos.html?proyecto=PetPulse`. Para enlazar documentación, pruebas o informes, añade un campo `resource` con `label` en ambos idiomas y `path` relativo al repositorio. Usa el nombre del repositorio como clave en `covers` dentro de `src/components/Poster.jsx` para asignar una ilustración personalizada.
+Utiliza Node.js 22 o 24 y npm.
 
-Los servicios se editan en `src/local/services.js`. Las ilustraciones se dibujan en `src/components/Diagram.jsx`. La rotación de la portada se configura en `src/components/Plate.jsx` y respeta la preferencia de movimiento reducido.
+```sh
+npm ci
+npm run dev
+```
+
+`npm run typecheck` comprueba los tipos. `npm run build` ejecuta esa comprobación antes de generar `dist/`. Para revisar el resultado, usa `npm run preview`.
+
+## Organización
+
+El sitio utiliza React, TypeScript, React Router, Tailwind CSS 4 y Vite. La única entrada HTML es `index.html`. React gestiona las rutas `/`, `/proyectos` y `/proyectos/:id`.
+
+| Carpeta          | Responsabilidad                                                        |
+| ---------------- | ---------------------------------------------------------------------- |
+| `src/pages`      | Inicio, archivo y detalle de proyecto                                  |
+| `src/sections`   | Portada, servicios, galería, tecnologías y perfil                      |
+| `src/components` | Piezas que se usan en distintas vistas, como las portadas de proyectos |
+| `src/layout`     | Cabecera y pie compartidos                                             |
+| `src/data`       | Datos bilingües, enlaces, servicios y tecnologías                      |
+| `src/hooks`      | Preferencias de idioma y tema                                          |
+
+Las clases de Tailwind definen la composición en los archivos TSX. Los estilos específicos, como las máscaras de las radiografías, acompañan a la vista que los usa. La paleta y la tipografía globales están en `src/index.css`.
 
 ## Publicación
 
-Publica el contenido generado en `dist/`. Mantén las dos entradas, `index.html` y `proyectos.html`, para que funcionen los enlaces directos.
+Publica el contenido de `dist/` en la raíz del dominio. Las reglas de `vercel.json` y `public/_redirects` permiten abrir las fichas directamente y recargarlas. Los enlaces anteriores que usaban `proyectos.html?proyecto=PetPulse` redirigen a la ruta actual.
