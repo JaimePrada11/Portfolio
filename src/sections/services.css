@@ -1,0 +1,88 @@
+.diagram {
+  position: relative;
+  background: radial-gradient(#10100f44 0.7px, transparent 0.9px) center/15px
+    15px;
+}
+.diagram svg {
+  width: 100%;
+  display: block;
+}
+.diagram small {
+  position: absolute;
+  bottom: 2%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+}
+.discipline {
+  border-block-start: 1px solid #10100f88;
+}
+.discipline:last-child {
+  border-bottom: 1px solid #10100f88;
+}
+.discipline button {
+  width: 100%;
+  padding: 22px 0;
+  gap: 1.4vw;
+  text-align: left;
+  text-transform: uppercase;
+  font-size: clamp(26px, 3.15vw, 56px);
+}
+.discipline button[aria-expanded='true'] svg {
+  color: var(--red-dark);
+}
+.discipline button:hover,
+.answer a:hover {
+  color: var(--red-dark);
+}
+.discipline svg {
+  margin-left: auto;
+  font-size: 0.8em;
+}
+.answer {
+  padding: 0 1vw 26px calc(1.4vw + 17px);
+}
+.answer p {
+  max-width: 49ch;
+  font-size: clamp(16px, 1.3vw, 22px);
+}
+
+.answer a {
+  margin-top: 20px;
+  font: 500 14px var(--mono);
+  text-transform: uppercase;
+  border-bottom: 1px solid;
+  padding-bottom: 5px;
+}
+.answer a svg {
+  font-size: 20px;
+}
+.diagram canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+@media (max-width: 700px) {
+  .diagram {
+    width: min(68vw, 315px);
+    margin: 0 auto 28px;
+  }
+  .diagram small {
+    font-size: 9px;
+    bottom: 0;
+  }
+  .discipline button {
+    gap: 10px;
+    font-size: clamp(20px, 6.1vw, 32px);
+    padding: 20px 0;
+  }
+  .discipline small {
+    font-size: 10px;
+  }
+  .answer {
+    padding-left: 23px;
+  }
+}

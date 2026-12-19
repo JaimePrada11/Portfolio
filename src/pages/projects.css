@@ -1,0 +1,203 @@
+.filters {
+  display: flex;
+  align-items: center;
+}
+.archive sup {
+  color: var(--accent);
+}
+.archive {
+  padding-block: 6vw;
+}
+.archive h1 {
+  font-size: min(14vw, 220px);
+  letter-spacing: -0.03em;
+}
+.archive sup {
+  vertical-align: top;
+  font-size: 3vw;
+}
+.filters {
+  justify-content: space-between;
+  gap: 15px;
+  margin: 4vw 0;
+}
+.filters > * {
+  min-width: 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid;
+  color: inherit;
+  font: 14px var(--mono);
+  padding: 14px 0;
+  border-radius: 0;
+}
+.filters option {
+  background: var(--surface);
+}
+@media (max-width: 700px) {
+  .archive {
+    padding-block: 44px;
+  }
+  .filters {
+    flex-direction: column;
+    gap: 8px;
+    margin: 24px 0;
+  }
+  .filters > * {
+    width: 100%;
+  }
+}
+
+.caseTop,
+.sources,
+.adjacent {
+  font: 500 13px/1.5 var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.record > svg,
+.caseTop small,
+.copy h2,
+.sources svg,
+.adjacent svg {
+  color: var(--accent);
+}
+
+.record {
+  display: grid;
+  grid-template-columns: 10% 1fr 25% 34px;
+  gap: 2vw;
+  border-top: 1px solid var(--line);
+  padding: 32px 0;
+  scroll-margin-top: 28px;
+}
+.record p {
+  color: var(--muted);
+  max-width: 55ch;
+  margin-top: 12px;
+}
+.record > svg {
+  font-size: 32px;
+  transition: transform 0.2s;
+}
+.record:hover > svg {
+  transform: translate(3px, -3px);
+}
+.caseTop,
+.adjacent {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: center;
+}
+.caseTop {
+  margin: 42px 0;
+}
+.case h1 {
+  font-size: min(10vw, 165px);
+  letter-spacing: -0.025em;
+}
+.caseBody {
+  display: grid;
+  grid-template-columns: 34% 1fr;
+  gap: 8%;
+  margin: 48px 0 72px;
+}
+
+.case aside p {
+  margin: 8px 0 20px;
+}
+.case aside small {
+  color: var(--subtle);
+}
+.sources {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+}
+.copy p {
+  font-size: clamp(16px, 1.36vw, 22px);
+  max-width: 60ch;
+  color: var(--muted);
+}
+.copy p:first-child {
+  font-size: clamp(24px, 2.4vw, 40px);
+  line-height: 1.3;
+  letter-spacing: -0.04em;
+  color: var(--foreground);
+}
+.copy h2 {
+  font: 500 14px var(--mono);
+  margin: 32px 0 10px;
+}
+.adjacent {
+  border-top: 1px solid var(--line);
+  padding: 30px 0 60px;
+}
+.adjacent a:last-child {
+  text-align: right;
+}
+@media (max-width: 900px) {
+  .record {
+    grid-template-columns: 18% 1fr 30px;
+    gap: 16px;
+  }
+  .record small:nth-child(3) {
+    grid-area: 2/2/3/3;
+    color: var(--subtle);
+    font-size: 11px;
+  }
+  .record > svg {
+    grid-area: 1/3/2/4;
+  }
+}
+@media (max-width: 700px) {
+  .record {
+    grid-template-columns: 21% 1fr 20px;
+    gap: 10px;
+    align-items: start;
+    padding: 22px 0;
+  }
+  .record p {
+    font-size: 14px;
+  }
+  .record > svg {
+    font-size: 24px;
+  }
+  .caseTop {
+    margin: 28px 0;
+  }
+  .case h1 {
+    font-size: 13vw;
+  }
+  .caseBody {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    margin: 28px 0 42px;
+  }
+
+  .adjacent {
+    font-size: 11px;
+  }
+}
+.case aside .poster {
+  margin-bottom: 28px;
+}
+
+.record .poster small {
+  display: none;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .record:hover .poster img {
+    scale: 1.08;
+  }
+}
+
+@media (max-width: 900px) {
+  .record .poster {
+    grid-row: 1/3;
+  }
+}

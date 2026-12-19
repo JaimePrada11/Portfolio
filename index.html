@@ -10,9 +10,17 @@
     />
     <title>Jaime Prada | Full Stack, automatización e IA</title>
     <link rel="icon" href="/jp.svg" />
+    <script>
+      try {
+        const root = document.documentElement
+        root.dataset.theme =
+          localStorage.getItem('theme') === 'light' ? 'light' : 'dark'
+        root.lang = localStorage.getItem('lang') === 'en' ? 'en' : 'es'
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

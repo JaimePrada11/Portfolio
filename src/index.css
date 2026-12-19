@@ -18,14 +18,29 @@
     --paper: #eeeae0;
     --black: #10100f;
     --line: #ffffff44;
+    --surface: var(--black);
+    --foreground: var(--paper);
+    --muted: #c8c6bf;
+    --subtle: #aaa79f;
+    --accent: var(--red);
+    color-scheme: dark;
     --mono: 'IBM Plex Mono', monospace;
     --display: 'Anton', sans-serif;
     font:
       500 16px 'Manrope Variable',
       sans-serif;
-    background: var(--black);
-    color: var(--paper);
+    background: var(--surface);
+    color: var(--foreground);
     scroll-behavior: smooth;
+  }
+  :root[data-theme='light'] {
+    color-scheme: light;
+    --surface: #faf8f2;
+    --foreground: var(--black);
+    --line: #10100f42;
+    --muted: #393833;
+    --subtle: #55544e;
+    --accent: var(--red-dark);
   }
   * {
     box-sizing: border-box;
@@ -46,7 +61,6 @@
     text-decoration: none;
     color: inherit;
     cursor: pointer;
-    transition: color 0.2s;
   }
   button {
     background: none;
@@ -57,7 +71,8 @@
   a:hover,
   button:hover,
   summary:hover {
-    color: var(--red);
+    color: var(--accent);
+    transition: color 0.15s;
   }
   :focus-visible {
     outline: 2px solid var(--red);
