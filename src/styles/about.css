@@ -16,6 +16,7 @@
 .story img {
   width: 100%;
   filter: grayscale(1);
+  height: auto;
   max-height: 650px;
   object-fit: cover;
 }

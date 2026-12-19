@@ -25,6 +25,7 @@ export default function Header({ en, toggle, archive }) {
           {en ? 'Projects' : 'Proyectos'}
         </a>
         <a href="./#bio">{en ? 'About' : 'Sobre mí'}</a>
+        <a href="./#tecnologias">{en ? 'Technologies' : 'Tecnologías'}</a>
         <a href="#contact">
           {en ? 'Contact' : 'Contacto'} <FiArrowUpRight />
         </a>

@@ -1,3 +1,4 @@
+import Technologies from '../components/Technologies'
 import Hero from '../components/Hero'
 import About from '../components/About'
 import Gallery from '../components/Gallery'
@@ -13,6 +14,7 @@ export default function Home({ en }) {
       </section>
       <Gallery en={en} />
       <About en={en} />
+      <Technologies en={en} />
     </>
   )
 }

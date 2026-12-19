@@ -53,7 +53,13 @@ export default function About({ en }) {
     <section className="wrap bio" id="bio">
       <div className="eyebrow">03 / {en ? 'About me' : 'Sobre mí'}</div>
       <div className="story grid grid-cols-1 min-[701px]:grid-cols-[34%_1fr]">
-        <img loading="lazy" alt="Jaime Prada" src={portrait} />
+        <img
+          width="3000"
+          height="4000"
+          loading="lazy"
+          alt="Jaime Prada"
+          src={portrait}
+        />
         <div>
           <h2>
             {en
